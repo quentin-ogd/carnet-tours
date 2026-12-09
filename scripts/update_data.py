@@ -6,31 +6,30 @@ from datetime import datetime, timezone
 with open("lieux.json", "r", encoding="utf-8") as f:
     data = json.load(f)
 
-BBOX = "46.75,0.05,48.10,2.20"
+BBOX = "47.34,0.63,47.44,0.75"
 
 try:
     sortie_query = f'''
-    [out:json][timeout:65];
+    [out:json][timeout:25];
     (
-      node["historic"~"castle|manor|monument|ruins|fort|palace|archaeological_site|mine|church|cathedral|chapel|memorial"]({BBOX});
-      way["historic"~"castle|manor|monument|ruins|fort|palace|archaeological_site|mine|church|cathedral|chapel|memorial"]({BBOX});
-      node["amenity"~"place_of_worship|theatre|arts_centre|cinema|library|fountain|townhall"]({BBOX});
-      way["amenity"~"place_of_worship|theatre|arts_centre|cinema|library|fountain|townhall"]({BBOX});
+      node["historic"~"castle|manor|monument|ruins|fort|palace|church|cathedral|chapel"]({BBOX});
+      way["historic"~"castle|manor|monument|ruins|fort|palace|church|cathedral|chapel"]({BBOX});
+      node["amenity"~"place_of_worship|theatre|arts_centre"]({BBOX});
+      way["amenity"~"place_of_worship|theatre|arts_centre"]({BBOX});
       node["place"~"square"]({BBOX});
-      way["place"~"square"]({BBOX});
-      node["tourism"~"museum|attraction|zoo|theme_park|aquarium|viewpoint|gallery|artwork"]({BBOX});
-      way["tourism"~"museum|attraction|zoo|theme_park|aquarium|viewpoint|gallery|artwork"]({BBOX});
-      node["leisure"~"park|garden|water_park|bowling_alley|escape_game|nature_reserve|playground|bird_hide|dog_park"]({BBOX});
-      way["leisure"~"park|garden|water_park|bowling_alley|escape_game|nature_reserve|playground|bird_hide|dog_park"]({BBOX});
+      node["tourism"~"museum|attraction|zoo|theme_park|aquarium|viewpoint|gallery"]({BBOX});
+      way["tourism"~"museum|attraction|zoo|theme_park|aquarium|viewpoint|gallery"]({BBOX});
+      node["leisure"~"park|garden|nature_reserve|playground"]({BBOX});
+      way["leisure"~"park|garden|nature_reserve|playground"]({BBOX});
     );
-    out center 2500;
+    out center 1200;
     '''
     req = urllib.request.Request(
         "https://overpass-api.de/api/interpreter",
         data=urllib.parse.urlencode({"data": sortie_query}).encode("utf-8"),
-        headers={"User-Agent": "CarnetToursBot/5.6"}
+        headers={"User-Agent": "NouveauxReperesBot/5.8"}
     )
-    with urllib.request.urlopen(req, timeout=75) as resp:
+    with urllib.request.urlopen(req, timeout=35) as resp:
         osm_ch = json.loads(resp.read().decode("utf-8"))
         existing_ch_keys = {f"{c['name'].lower().strip()}_{round(float(c.get('lat', 0)), 4)}" for c in data.get("chateaux", [])}
         for el in osm_ch.get("elements", []):
@@ -44,7 +43,7 @@ try:
             if key in existing_ch_keys:
                 continue
 
-            city = tags.get("addr:city") or tags.get("addr:suburb") or "Val de Loire"
+            city = tags.get("addr:city") or tags.get("addr:suburb") or "France"
             opening = tags.get("opening_hours") or "Horaires selon lieu / accès libre"
             website = tags.get("website") or tags.get("contact:website") or ""
             instagram = tags.get("contact:instagram") or tags.get("instagram") or (website if "instagram.com" in website.lower() else "")
@@ -57,11 +56,11 @@ try:
                 cat = "theatre"
             elif tags.get("tourism") in ("museum", "gallery") or any(k in combo for k in ("musée", "musee", "galerie", "gallery")):
                 cat = "musee"
-            elif tags.get("place") == "square" or tags.get("amenity") == "place_of_worship" or tags.get("historic") in ("church", "cathedral", "chapel", "monument", "memorial"):
+            elif tags.get("place") == "square" or tags.get("amenity") == "place_of_worship" or tags.get("historic") in ("church", "cathedral", "chapel", "monument"):
                 cat = "patrimoine_place"
             elif tags.get("historic") in ("castle", "manor", "palace", "fort"):
                 cat = "chateau"
-            elif tags.get("tourism") in ("zoo", "aquarium") or tags.get("leisure") in ("park", "garden", "nature_reserve", "playground", "bird_hide", "dog_park"):
+            elif tags.get("tourism") in ("zoo", "aquarium") or tags.get("leisure") in ("park", "garden", "nature_reserve", "playground"):
                 cat = "nature"
 
             img_url = ""
@@ -97,21 +96,21 @@ except Exception as e:
 
 try:
     overpass_query = f'''
-    [out:json][timeout:70];
+    [out:json][timeout:25];
     (
-      node["amenity"~"bar|pub|cafe|restaurant|ice_cream|fast_food|biergarten|food_court|marketplace"]({BBOX});
-      way["amenity"~"bar|pub|cafe|restaurant|ice_cream|fast_food|biergarten|food_court|marketplace"]({BBOX});
-      node["shop"~"bakery|pastry|confectionery|tea|coffee|chocolate|greengrocer|deli|butcher|cheese|seafood|wine|convenience|supermarket|farm|health_food|frozen_food|spices|nuts|beverages|alcohol"]({BBOX});
-      way["shop"~"bakery|pastry|confectionery|tea|coffee|chocolate|greengrocer|deli|butcher|cheese|seafood|wine|convenience|supermarket|farm|health_food|frozen_food|spices|nuts|beverages|alcohol"]({BBOX});
+      node["amenity"~"bar|pub|cafe|restaurant|ice_cream|fast_food|marketplace"]({BBOX});
+      way["amenity"~"bar|pub|cafe|restaurant|ice_cream|fast_food|marketplace"]({BBOX});
+      node["shop"~"bakery|pastry|confectionery|tea|coffee|chocolate|greengrocer|deli|butcher|cheese|wine|convenience|supermarket|farm|health_food"]({BBOX});
+      way["shop"~"bakery|pastry|confectionery|tea|coffee|chocolate|greengrocer|deli|butcher|cheese|wine|convenience|supermarket|farm|health_food"]({BBOX});
     );
-    out center 3500;
+    out center 1600;
     '''
     req = urllib.request.Request(
         "https://overpass-api.de/api/interpreter",
         data=urllib.parse.urlencode({"data": overpass_query}).encode("utf-8"),
-        headers={"User-Agent": "CarnetToursBot/5.6"}
+        headers={"User-Agent": "NouveauxReperesBot/5.8"}
     )
-    with urllib.request.urlopen(req, timeout=75) as resp:
+    with urllib.request.urlopen(req, timeout=35) as resp:
         osm = json.loads(resp.read().decode("utf-8"))
         existing_keys = {f"{t['name'].lower().strip()}_{round(float(t.get('lat', 0)), 4)}" for t in data.get("tours", [])}
         for el in osm.get("elements", []):
@@ -129,19 +128,19 @@ try:
             shop = tags.get("shop") or ""
             kind_tag = amenity or shop
             cuisine = (tags.get("cuisine") or "").replace(";", ", ")
-            city = tags.get("addr:city") or tags.get("addr:suburb") or tags.get("addr:street") or "Val de Loire"
+            city = tags.get("addr:city") or tags.get("addr:suburb") or tags.get("addr:street") or "France"
             opening = tags.get("opening_hours") or "Horaires habituels (voir fiche Maps)"
             website = tags.get("website") or tags.get("contact:website") or ""
             instagram = tags.get("contact:instagram") or tags.get("instagram") or (website if "instagram.com" in website.lower() else "")
 
             app_tags = []
             kid_friendly = "oui"
-            if amenity in ("bar", "pub", "biergarten"):
+            if amenity in ("bar", "pub"):
                 app_tags.extend(["bar", "bruyant"])
                 kid_friendly = "non"
             elif amenity == "cafe":
                 app_tags.extend(["pose_discussion", "cocooning"])
-            elif shop in ("greengrocer", "deli", "butcher", "cheese", "seafood", "convenience", "supermarket", "farm", "health_food", "frozen_food", "spices", "nuts", "beverages", "alcohol"):
+            elif shop in ("greengrocer", "deli", "butcher", "cheese", "convenience", "supermarket", "farm", "health_food"):
                 app_tags.append("epicerie")
             elif shop in ("bakery", "pastry"):
                 app_tags.extend(["boulangerie_patisserie", "douceurs"])
