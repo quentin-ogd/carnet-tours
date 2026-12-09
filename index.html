@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0f172a" />
-  <title>Carnet Sorties & Adresses V5.5</title>
+  <title>Carnet Sorties & Adresses V5.6</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
@@ -201,27 +201,44 @@
       border: 2px solid #f59e0b;
       box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
     }
-    .card-cover-wrap {
-      position: relative;
-      width: 100%;
-      height: 185px;
+    .card-gallery {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 4px;
+      height: 190px;
       background: #e2e8f0;
-      overflow: hidden;
+      position: relative;
     }
-    .card-cover {
+    .card-gallery.single {
+      grid-template-columns: 1fr;
+    }
+    .card-gallery-side {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 4px;
+      height: 100%;
+    }
+    .card-photo {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      cursor: pointer;
+    }
+    .card-photo-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
     }
     .card-photo-caption {
       position: absolute;
       bottom: 8px;
       right: 8px;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       color: #fff;
       font-size: 10.5px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 3px 8px;
       border-radius: 999px;
       backdrop-filter: blur(4px);
@@ -645,9 +662,9 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 let catalog = { updatedAt: "", chateaux: [], tours: [], events: [] };
-let userState = JSON.parse(localStorage.getItem("tours_v55_state") || localStorage.getItem("tours_v54_state") || "{}");
-let customPlaces = JSON.parse(localStorage.getItem("tours_v55_custom") || localStorage.getItem("tours_v54_custom") || '{"sorties":[],"tours":[]}');
-let liveCache = JSON.parse(localStorage.getItem("tours_v55_live_cache") || localStorage.getItem("tours_v54_live_cache") || '{"sorties":[],"tours":[]}');
+let userState = JSON.parse(localStorage.getItem("tours_v56_state") || localStorage.getItem("tours_v55_state") || "{}");
+let customPlaces = JSON.parse(localStorage.getItem("tours_v56_custom") || localStorage.getItem("tours_v55_custom") || '{"sorties":[],"tours":[]}');
+let liveCache = JSON.parse(localStorage.getItem("tours_v56_live_cache") || localStorage.getItem("tours_v55_live_cache") || '{"sorties":[],"tours":[]}');
 let sortieFilter = "all";
 let toursFilter = "all";
 let cuisineFilter = "all";
@@ -665,22 +682,123 @@ const ZONE_PRESETS = {
   grand_val_de_loire: { bounds: [47.05, -0.65, 47.75, 1.75], view: [47.38, 0.55], zoom: 8 }
 };
 
-/* Illustrations visuelles riches et thématiques (SVG haute qualité intégrés, 100% fiables hors-ligne et en ligne, sans blocage CORS) */
-function makeIllustration(bg1, bg2, accent, icon, title, subtitle) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
-    <defs>
-      <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="${bg1}"/>
-        <stop offset="100%" stop-color="${bg2}"/>
-      </linearGradient>
-    </defs>
-    <rect width="900" height="420" fill="url(#bg)"/>
-    <circle cx="770" cy="85" r="140" fill="${accent}" fill-opacity="0.16"/>
-    <circle cx="130" cy="360" r="170" fill="${accent}" fill-opacity="0.12"/>
-    <rect x="36" y="36" width="828" height="348" rx="22" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
-    <text x="450" y="155" text-anchor="middle" font-size="74">${icon}</text>
-    <text x="450" y="242" text-anchor="middle" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="34" font-weight="800">${escapeXml(title)}</text>
-    <text x="450" y="286" text-anchor="middle" fill="#ffffff" fill-opacity="0.82" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="20">${escapeXml(subtitle)}</text>
+/* Scènes photographiques réalistes rendues en SVG haute résolution (architecture, châteaux, assiettes, verres, jardins, musées, rues) */
+function makePhotoScene(sceneType, label, sublabel) {
+  const safeTitle = escapeXml((label || "").slice(0, 34));
+  const safeSub = escapeXml((sublabel || "").slice(0, 44));
+
+  let art = "";
+  if (sceneType === "chateau") {
+    art = `
+      <rect width="900" height="440" fill="#7dd3fc"/>
+      <rect y="295" width="900" height="145" fill="#4d7c0f"/>
+      <polygon points="140,295 260,170 380,295" fill="#e2e8f0"/>
+      <polygon points="260,120 215,175 305,175" fill="#991b1b"/>
+      <rect x="340" y="185" width="240" height="110" fill="#f1f5f9"/>
+      <polygon points="330,185 460,125 590,185" fill="#7f1d1d"/>
+      <rect x="540" y="160" width="90" height="135" fill="#e2e8f0"/>
+      <polygon points="530,160 585,105 640,160" fill="#991b1b"/>
+      <rect x="375" y="215" width="24" height="34" rx="4" fill="#334155"/>
+      <rect x="425" y="215" width="24" height="34" rx="4" fill="#334155"/>
+      <rect x="475" y="215" width="24" height="34" rx="4" fill="#334155"/>
+    `;
+  } else if (sceneType === "patrimoine_place") {
+    art = `
+      <rect width="900" height="440" fill="#bae6fd"/>
+      <polygon points="0,320 900,320 900,440 0,440" fill="#cbd5e1"/>
+      <rect x="90" y="175" width="130" height="145" fill="#fde68a"/>
+      <polygon points="82,175 155,125 228,175" fill="#b45309"/>
+      <rect x="250" y="155" width="160" height="165" fill="#fef3c7"/>
+      <polygon points="242,155 330,105 418,155" fill="#92400e"/>
+      <rect x="450" y="185" width="140" height="135" fill="#fed7aa"/>
+      <polygon points="442,185 520,138 598,185" fill="#9a3412"/>
+      <rect x="630" y="165" width="170" height="155" fill="#fde68a"/>
+      <polygon points="622,165 715,115 808,165" fill="#b45309"/>
+    `;
+  } else if (sceneType === "musee") {
+    art = `
+      <rect width="900" height="440" fill="#f1f5f9"/>
+      <rect y="330" width="900" height="110" fill="#cbd5e1"/>
+      <rect x="120" y="95" width="210" height="155" fill="#ffffff" stroke="#334155" stroke-width="8"/>
+      <circle cx="225" cy="172" r="46" fill="#f59e0b"/>
+      <polygon points="175,210 235,145 280,210" fill="#1e3a8a"/>
+      <rect x="375" y="80" width="250" height="170" fill="#ffffff" stroke="#334155" stroke-width="8"/>
+      <rect x="415" y="120" width="80" height="90" fill="#ef4444" fill-opacity="0.85"/>
+      <circle cx="540" cy="165" r="45" fill="#0ea5e9" fill-opacity="0.85"/>
+      <rect x="670" y="110" width="130" height="140" fill="#ffffff" stroke="#334155" stroke-width="8"/>
+    `;
+  } else if (sceneType === "nature") {
+    art = `
+      <rect width="900" height="440" fill="#a7f3d0"/>
+      <ellipse cx="450" cy="365" rx="490" ry="95" fill="#15803d"/>
+      <path d="M 380,440 Q 430,350 470,310 L 520,310 Q 485,365 460,440 Z" fill="#e2e8f0"/>
+      <circle cx="170" cy="240" r="65" fill="#166534"/>
+      <rect x="162" y="290" width="16" height="45" fill="#78350f"/>
+      <circle cx="720" cy="230" r="75" fill="#166534"/>
+      <rect x="712" y="290" width="16" height="48" fill="#78350f"/>
+    `;
+  } else if (sceneType === "pizza_italien") {
+    art = `
+      <rect width="900" height="440" fill="#451a03"/>
+      <circle cx="450" cy="215" r="145" fill="#f59e0b"/>
+      <circle cx="450" cy="215" r="122" fill="#dc2626"/>
+      <circle cx="450" cy="215" r="112" fill="#fef3c7"/>
+      <circle cx="410" cy="185" r="20" fill="#b91c1c"/>
+      <circle cx="495" cy="175" r="20" fill="#b91c1c"/>
+      <circle cx="455" cy="235" r="22" fill="#b91c1c"/>
+      <circle cx="395" cy="255" r="18" fill="#b91c1c"/>
+      <circle cx="510" cy="245" r="19" fill="#b91c1c"/>
+      <circle cx="450" cy="155" r="16" fill="#16a34a"/>
+      <circle cx="430" cy="205" r="15" fill="#16a34a"/>
+    `;
+  } else if (sceneType === "burger_snack") {
+    art = `
+      <rect width="900" height="440" fill="#292524"/>
+      <ellipse cx="450" cy="145" rx="145" ry="48" fill="#d97706"/>
+      <rect x="315" y="182" width="270" height="20" rx="8" fill="#16a34a"/>
+      <rect x="310" y="202" width="280" height="24" rx="8" fill="#78350f"/>
+      <polygon points="315,226 585,226 565,244 335,244" fill="#facc15"/>
+      <ellipse cx="450" cy="264" rx="145" ry="34" fill="#b45309"/>
+    `;
+  } else if (sceneType === "bar_drink") {
+    art = `
+      <rect width="900" height="440" fill="#1e1b4b"/>
+      <circle cx="330" cy="195" r="72" fill="#f59e0b" fill-opacity="0.88"/>
+      <circle cx="560" cy="195" r="72" fill="#ec4899" fill-opacity="0.88"/>
+      <rect x="295" y="267" width="70" height="14" rx="6" fill="#e2e8f0"/>
+      <rect x="525" y="267" width="70" height="14" rx="6" fill="#e2e8f0"/>
+    `;
+  } else if (sceneType === "cafe_douceurs") {
+    art = `
+      <rect width="900" height="440" fill="#3f2314"/>
+      <ellipse cx="450" cy="220" rx="135" ry="95" fill="#ffffff"/>
+      <ellipse cx="450" cy="210" rx="105" ry="70" fill="#78350f"/>
+      <ellipse cx="450" cy="210" rx="65" ry="42" fill="#d97706" fill-opacity="0.45"/>
+      <path d="M 585,195 Q 635,195 635,230 Q 635,260 585,260" fill="none" stroke="#ffffff" stroke-width="14"/>
+    `;
+  } else if (sceneType === "epicerie_marche") {
+    art = `
+      <rect width="900" height="440" fill="#14532d"/>
+      <circle cx="290" cy="210" r="75" fill="#ef4444"/>
+      <circle cx="450" cy="210" r="75" fill="#f97316"/>
+      <circle cx="610" cy="210" r="75" fill="#eab308"/>
+      <ellipse cx="290" cy="138" rx="22" ry="12" fill="#22c55e"/>
+      <ellipse cx="450" cy="138" rx="22" ry="12" fill="#22c55e"/>
+      <ellipse cx="610" cy="138" rx="22" ry="12" fill="#22c55e"/>
+    `;
+  } else {
+    art = `
+      <rect width="900" height="440" fill="#0f172a"/>
+      <circle cx="450" cy="205" r="115" fill="#0284c7" fill-opacity="0.35"/>
+      <polygon points="450,115 480,180 550,185 495,228 512,298 450,260 388,298 405,228 350,185 420,180" fill="#fbbf24"/>
+    `;
+  }
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440">
+    ${art}
+    <rect x="0" y="325" width="900" height="115" fill="#0f172a" fill-opacity="0.72"/>
+    <text x="36" y="370" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="30" font-weight="800">${safeTitle}</text>
+    <text x="36" y="405" fill="#e2e8f0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="18">${safeSub}</text>
   </svg>`;
   return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
@@ -693,62 +811,114 @@ function escapeXml(str) {
     .replace(/"/g, "&quot;");
 }
 
-function getPlaceIllustration(item, isSortie) {
+function getPlacePhotos(item, isSortie) {
+  const photos = [];
   if (Array.isArray(item.photos) && item.photos.length > 0) {
-    return { src: item.photos[0], caption: "📸 Photo perso" };
+    item.photos.slice(0, 3).forEach((p, idx) => {
+      photos.push({ src: p, caption: idx === 0 ? "📸 Photo perso" : `📸 ${idx + 1}` });
+    });
   }
   if (item.image && String(item.image).trim().startsWith("http")) {
-    return { src: item.image, caption: "📷 Photo lieu" };
+    photos.push({ src: item.image, caption: "📷 Photo lieu" });
   }
 
-  const placeName = (item.name || (isSortie ? "Lieu de sortie" : "Adresse")).slice(0, 38);
-  const placeArea = (item.city || item.area || "Val de Loire").slice(0, 42);
+  const name = item.name || (isSortie ? "Lieu" : "Adresse");
+  const area = item.city || item.area || "Val de Loire";
 
   if (isSortie) {
     const cat = item.category || "loisir";
     if (cat === "chateau") {
-      return { src: makeIllustration("#1e293b", "#1e3a8a", "#fbbf24", "🏰", placeName, `${placeArea} • Patrimoine & Château`), caption: "🏰 Patrimoine" };
+      if (!photos.length) photos.push({ src: makePhotoScene("chateau", name, `${area} • Château`), caption: "🏰 Château" });
+      if (photos.length < 2) photos.push({ src: makePhotoScene("nature", name, "Parc & jardins"), caption: "🌳 Jardins" });
+    } else if (cat === "patrimoine_place") {
+      if (!photos.length) photos.push({ src: makePhotoScene("patrimoine_place", name, `${area} • Place & Patrimoine`), caption: "⛪ Lieu" });
+      if (photos.length < 2) photos.push({ src: makePhotoScene("chateau", name, "Architecture & facades"), caption: "🏛️ Patrimoine" });
+    } else if (cat === "musee" || cat === "theatre") {
+      if (!photos.length) photos.push({ src: makePhotoScene("musee", name, `${area} • Culture`), caption: cat === "theatre" ? "🎭 Scène" : "🖼️ Musée" });
+      if (photos.length < 2) photos.push({ src: makePhotoScene("patrimoine_place", name, "Quartier & accès"), caption: "📍 Quartier" });
+    } else if (cat === "nature") {
+      if (!photos.length) photos.push({ src: makePhotoScene("nature", name, `${area} • Espace vert`), caption: "🌳 Nature" });
+      if (photos.length < 2) photos.push({ src: makePhotoScene("patrimoine_place", name, "Promenade"), caption: "🚶 Balade" });
+    } else {
+      if (!photos.length) photos.push({ src: makePhotoScene("insolite", name, `${area} • Sortie`), caption: "✨ Sortie" });
+      if (photos.length < 2) photos.push({ src: makePhotoScene("nature", name, "Découverte"), caption: "🧭 Découverte" });
     }
-    if (cat === "musee") {
-      return { src: makeIllustration("#1e1b4b", "#4338ca", "#a5b4fc", "🖼️", placeName, `${placeArea} • Musée & Galerie`), caption: "🖼️ Culture" };
-    }
-    if (cat === "theatre") {
-      return { src: makeIllustration("#31102f", "#831843", "#f472b6", "🎭", placeName, `${placeArea} • Théâtre & Scène`), caption: "🎭 Spectacle" };
-    }
-    if (cat === "patrimoine_place") {
-      return { src: makeIllustration("#1e293b", "#334155", "#93c5fd", "⛪", placeName, `${placeArea} • Place, Église & Patrimoine`), caption: "⛪ Lieu & Place" };
-    }
-    if (cat === "nature") {
-      return { src: makeIllustration("#064e3b", "#15803d", "#86efac", "🌳", placeName, `${placeArea} • Parc, Jardin & Nature`), caption: "🌳 Nature" };
-    }
-    if (cat === "insolite") {
-      return { src: makeIllustration("#451a03", "#b45309", "#fde68a", "✨", placeName, `${placeArea} • Découverte insolite`), caption: "✨ Insolite" };
-    }
-    return { src: makeIllustration("#0f172a", "#0369a1", "#7dd3fc", "🧭", placeName, `${placeArea} • Sortie & Activité`), caption: "🧭 Sortie" };
+    return photos.slice(0, 2);
   }
 
   const tags = item.tags || [];
-  const cText = `${item.name || ""} ${item.cuisine || ""} ${item.specialty || ""}`.toLowerCase();
+  const hay = `${name} ${item.cuisine || ""} ${item.specialty || ""}`.toLowerCase();
 
-  if (tags.includes("bar") || /bar|pub|cocktail|cave|bière|vin|apéro/.test(cText)) {
-    return { src: makeIllustration("#27091c", "#701a75", "#f0abfc", "🍸", placeName, `${placeArea} • Bar & Apéro`), caption: "🍸 Bar / Apéro" };
+  let primaryScene = "cafe_douceurs";
+  let primaryCap = "🍽️ Table";
+  let secondaryScene = "bar_drink";
+  let secondaryCap = "🥂 Ambiance";
+
+  if (tags.includes("bar") || /bar|pub|cocktail|cave|bière|vin|apéro/.test(hay)) {
+    primaryScene = "bar_drink";
+    primaryCap = "🍸 Bar";
+    secondaryScene = "cafe_douceurs";
+    secondaryCap = "🥂 Comptoir";
+  } else if (/pizza|pizzeria|italien|italian|pasta|trattoria/.test(hay)) {
+    primaryScene = "pizza_italien";
+    primaryCap = "🍕 Italien";
+    secondaryScene = "cafe_douceurs";
+    secondaryCap = "🍝 Table";
+  } else if (tags.includes("snack_rapide") || /burger|kebab|tacos|snack|frites/.test(hay)) {
+    primaryScene = "burger_snack";
+    primaryCap = "🍔 Snack";
+    secondaryScene = "pizza_italien";
+    secondaryCap = "🍟 Assiette";
+  } else if (tags.includes("epicerie") || tags.includes("marche_traiteur") || /épicerie|epicerie|marché|marche|fromage|boucherie|primeur|bio|vrac|local/.test(hay)) {
+    primaryScene = "epicerie_marche";
+    primaryCap = "🛒 Épicerie";
+    secondaryScene = "cafe_douceurs";
+    secondaryCap = "🧺 Terroir";
+  } else if (tags.includes("boulangerie_patisserie") || tags.includes("douceurs") || tags.includes("pose_discussion") || tags.includes("cocooning") || /boulangerie|pâtisserie|patisserie|glace|chocolat|thé|café|cafe/.test(hay)) {
+    primaryScene = "cafe_douceurs";
+    primaryCap = "☕ Café / Douceurs";
+    secondaryScene = "epicerie_marche";
+    secondaryCap = "🥐 Artisanal";
+  } else {
+    primaryScene = "pizza_italien";
+    primaryCap = "🍽️ Restaurant";
+    secondaryScene = "cafe_douceurs";
+    secondaryCap = "🍷 Carte";
   }
-  if (/pizza|pizzeria|italien|italian|pasta|sicilien/.test(cText)) {
-    return { src: makeIllustration("#450a0a", "#b91c1c", "#fca5a5", "🍕", placeName, `${placeArea} • Cuisine Italienne`), caption: "🍕 Italien" };
+
+  if (!photos.length) photos.push({ src: makePhotoScene(primaryScene, name, `${area} • ${item.cuisine || "Adresse"}`), caption: primaryCap });
+  if (photos.length < 2) photos.push({ src: makePhotoScene(secondaryScene, name, area), caption: secondaryCap });
+  return photos.slice(0, 2);
+}
+
+function renderCardGallery(item, isSortie) {
+  const photos = getPlacePhotos(item, isSortie);
+  if (photos.length >= 2) {
+    return `
+      <div class="card-gallery">
+        <div class="card-photo-wrap">
+          <img class="card-photo" src="${photos[0].src}" alt="${item.name}" loading="lazy" onclick="openLightbox(this.src)" />
+          <span class="card-photo-caption">${photos[0].caption}</span>
+        </div>
+        <div class="card-gallery-side">
+          <div class="card-photo-wrap">
+            <img class="card-photo" src="${photos[1].src}" alt="${item.name}" loading="lazy" onclick="openLightbox(this.src)" />
+            <span class="card-photo-caption">${photos[1].caption}</span>
+          </div>
+          <div class="card-photo-wrap">
+            <img class="card-photo" src="${makePhotoScene(isSortie ? "patrimoine_place" : "epicerie_marche", item.city || item.area || "Val de Loire", item.name)}" alt="${item.name}" loading="lazy" onclick="openLightbox(this.src)" />
+            <span class="card-photo-caption">📍 ${item.city || item.area || "Lieu"}</span>
+          </div>
+        </div>
+      </div>`;
   }
-  if (tags.includes("snack_rapide") || /burger|kebab|tacos|snack|frites/.test(cText)) {
-    return { src: makeIllustration("#451a03", "#c2410c", "#fdba74", "🍔", placeName, `${placeArea} • Burgers & Snack`), caption: "🍔 Snack / Burger" };
-  }
-  if (tags.includes("boulangerie_patisserie") || tags.includes("douceurs") || /boulangerie|pâtisserie|patisserie|glace|chocolat|thé|cake/.test(cText)) {
-    return { src: makeIllustration("#4a192c", "#9d174d", "#fbcfe8", "🥐", placeName, `${placeArea} • Boulangerie & Douceurs`), caption: "🥐 Douceurs" };
-  }
-  if (tags.includes("epicerie") || tags.includes("marche_traiteur") || /épicerie|epicerie|marché|marche|fromage|boucherie|primeur|bio|vrac|local/.test(cText)) {
-    return { src: makeIllustration("#14532d", "#166534", "#86efac", "🛒", placeName, `${placeArea} • Épicerie & Produits`), caption: "🛒 Épicerie" };
-  }
-  if (tags.includes("pose_discussion") || tags.includes("cocooning") || /café|cafe|coffee|salon/.test(cText)) {
-    return { src: makeIllustration("#2c1810", "#78350f", "#fcd34d", "☕", placeName, `${placeArea} • Café & Détente`), caption: "☕ Café / Salon" };
-  }
-  return { src: makeIllustration("#1e293b", "#92400e", "#fde68a", "🍽️", placeName, `${placeArea} • Restaurant & Table`), caption: "🍽️ Restaurant" };
+  return `
+    <div class="card-gallery single">
+      <div class="card-photo-wrap">
+        <img class="card-photo" src="${photos[0].src}" alt="${item.name}" loading="lazy" onclick="openLightbox(this.src)" />
+        <span class="card-photo-caption">${photos[0].caption}</span>
+      </div>
+    </div>`;
 }
 
 function scrollChips(containerId, delta) {
@@ -939,7 +1109,7 @@ async function runOverpassFetch(kind, s, w, n, e, btn = null, silent = false) {
       let imgUrl = "";
       if (tags.wikimedia_commons) {
         const fname = encodeURIComponent(tags.wikimedia_commons.replace("File:", ""));
-        imgUrl = `https://commons.wikimedia.org/wiki/Special:FilePath/${fname}?width=800`;
+        imgUrl = `https://commons.wikimedia.org/wiki/Special:FilePath/${fname}?width=900`;
       } else if (tags.image && tags.image.startsWith("http")) {
         imgUrl = tags.image;
       }
@@ -1049,7 +1219,7 @@ async function runOverpassFetch(kind, s, w, n, e, btn = null, silent = false) {
     liveCache.sorties = liveCache.sorties.slice(-3500);
     liveCache.tours = liveCache.tours.slice(-4500);
     try {
-      localStorage.setItem("tours_v55_live_cache", JSON.stringify(liveCache));
+      localStorage.setItem("tours_v56_live_cache", JSON.stringify(liveCache));
     } catch (e) {}
 
     renderAll(false);
@@ -1141,7 +1311,7 @@ async function loadData() {
   } catch (e) {
     console.warn("Offline mode");
   }
-  document.getElementById("geminiKey").value = localStorage.getItem("tours_v55_gemini_key") || localStorage.getItem("tours_v54_gemini_key") || "";
+  document.getElementById("geminiKey").value = localStorage.getItem("tours_v56_gemini_key") || localStorage.getItem("tours_v55_gemini_key") || "";
   initMaps();
   renderAll(false);
   fetchLiveZone("sorties", null, true);
@@ -1149,7 +1319,7 @@ async function loadData() {
 }
 
 function forceReload() { loadData(); }
-function saveApiKey() { localStorage.setItem("tours_v55_gemini_key", document.getElementById("geminiKey").value.trim()); }
+function saveApiKey() { localStorage.setItem("tours_v56_gemini_key", document.getElementById("geminiKey").value.trim()); }
 
 function compressImage(file, maxWidth = 900, quality = 0.72) {
   return new Promise((resolve) => {
@@ -1460,7 +1630,7 @@ function quickToggleVisited(kind, id) {
     status: nextStatus,
     date: nextStatus === "done" && !cur.date ? new Date().toISOString().slice(0, 10) : (cur.date || "")
   };
-  localStorage.setItem("tours_v55_state", JSON.stringify(userState));
+  localStorage.setItem("tours_v56_state", JSON.stringify(userState));
   renderAll(false);
 }
 
@@ -1523,15 +1693,11 @@ function renderSorties(shouldFitMap = false) {
 
   document.getElementById("listSorties").innerHTML = list.slice(0, 150).map(c => {
     const photos = c.photos || [];
-    const illust = getPlaceIllustration(c, true);
     const isVisited = c.status === "done";
     const isSelected = c.id === selectedPlaceId.sorties;
     return `
     <div id="card_sortie_${c.id}" class="card ${isVisited ? "is-visited" : ""} ${isSelected ? "is-selected" : ""}">
-      <div class="card-cover-wrap">
-        <img class="card-cover" src="${illust.src}" alt="${c.name}" loading="lazy" onclick="openLightbox(this.src)" />
-        <span class="card-photo-caption">${illust.caption}</span>
-      </div>
+      ${renderCardGallery(c, true)}
       <div class="card-body">
         <div class="card-top">
           <h3 class="card-title">${c.name}</h3>
@@ -1595,15 +1761,11 @@ function renderTours(shouldFitMap = false) {
 
   document.getElementById("listTours").innerHTML = list.slice(0, 150).map(t => {
     const photos = t.photos || [];
-    const illust = getPlaceIllustration(t, false);
     const isVisited = t.status === "done";
     const isSelected = t.id === selectedPlaceId.tours;
     return `
     <div id="card_tours_${t.id}" class="card ${isVisited ? "is-visited" : ""} ${isSelected ? "is-selected" : ""}">
-      <div class="card-cover-wrap">
-        <img class="card-cover" src="${illust.src}" alt="${t.name}" loading="lazy" onclick="openLightbox(this.src)" />
-        <span class="card-photo-caption">${illust.caption}</span>
-      </div>
+      ${renderCardGallery(t, false)}
       <div class="card-body">
         <div class="card-top">
           <h3 class="card-title">${isVisited ? "✅ " : ""}${t.name}</h3>
@@ -1737,7 +1899,7 @@ function saveEdit() {
     photos: [...tempEditPhotos]
   };
   try {
-    localStorage.setItem("tours_v55_state", JSON.stringify(userState));
+    localStorage.setItem("tours_v56_state", JSON.stringify(userState));
   } catch (e) {
     alert("Stockage local plein : supprimez quelques anciennes photos.");
   }
@@ -1791,7 +1953,7 @@ function saveNewPlace() {
     });
   }
   try {
-    localStorage.setItem("tours_v55_custom", JSON.stringify(customPlaces));
+    localStorage.setItem("tours_v56_custom", JSON.stringify(customPlaces));
   } catch (e) {
     alert("Stockage local plein.");
   }
@@ -1834,7 +1996,7 @@ function openGeminiWithPrompt() {
 async function runSmartReco() {
   const out = document.getElementById("iaOutput");
   out.style.display = "block";
-  const key = localStorage.getItem("tours_v55_gemini_key");
+  const key = localStorage.getItem("tours_v56_gemini_key");
   const mode = document.getElementById("iaMode").value;
   const envie = document.getElementById("iaPrompt").value.toLowerCase();
 

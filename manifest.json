@@ -1,6 +1,6 @@
 {
   "name": "Carnet Sorties & Adresses",
-  "short_name": "Sorties V5.5",
+  "short_name": "Sorties V5.6",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
