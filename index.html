@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0f172a" />
-  <title>Carnet Sorties & Adresses V5.4</title>
+  <title>Carnet Sorties & Adresses V5.5</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
@@ -201,12 +201,30 @@
       border: 2px solid #f59e0b;
       box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
     }
+    .card-cover-wrap {
+      position: relative;
+      width: 100%;
+      height: 185px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
     .card-cover {
       width: 100%;
-      height: 165px;
+      height: 100%;
       object-fit: cover;
       display: block;
-      background: #e2e8f0;
+    }
+    .card-photo-caption {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
     }
     .card-body { padding: 14px; }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
@@ -223,7 +241,7 @@
     .badge.unknown-now { background: #f1f5f9; color: #475569; }
     .badge.selected-badge { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
     .badge.kid-yes { background: #dcfce7; color: #166534; }
-    .badge.kid-no { background: #fee2e2; color: #991b1b; }
+    .badge.kid-no { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
     .badge.brunch-yes { background: var(--green-bg); color: var(--green); }
     .badge.brunch-ponctuel { background: var(--accent-light); color: var(--accent); }
     .badge.insolite { background: #fef3c7; color: #92400e; }
@@ -342,7 +360,7 @@
         <button class="chip" onclick="setSortieFilter('insolite', this)">✨ Hors du commun & Local</button>
         <button class="chip" onclick="setSortieFilter('loisir', this)">🎢 Loisirs & Activités</button>
         <button class="chip" onclick="setSortieFilter('kid_yes', this)">👶 Enfants / Kid-friendly</button>
-        <button class="chip" onclick="setSortieFilter('kid_no', this)">🔞 Plutôt adultes</button>
+        <button class="chip" onclick="setSortieFilter('kid_no', this)">🙂 Plutôt adultes</button>
         <button class="chip" onclick="setSortieFilter('todo', this)">À faire</button>
         <button class="chip" onclick="setSortieFilter('done', this)">✅ Faites</button>
       </div>
@@ -415,7 +433,6 @@
       <button type="button" class="scroll-chip-btn" onclick="scrollChips('toursChips', 220)" title="Défiler à droite">▶</button>
     </div>
 
-    <!-- FILTRE PAR TYPE DE NOURRITURE / CUISINE / REGIME -->
     <div class="cuisine-bar">
       <span style="font-size:12.5px;font-weight:700;">🥗 Type de nourriture :</span>
       <select id="cuisineFilterSelect" onchange="setCuisineFilter(this.value)">
@@ -520,7 +537,7 @@
     <select id="editKidFriendly">
       <option value="">— Non précisé —</option>
       <option value="oui">👶 Oui — Kid-friendly</option>
-      <option value="non">🔞 Non — Plutôt adultes / déconseillé enfants</option>
+      <option value="non">🙂 Non — Plutôt adultes</option>
     </select>
 
     <label class="lbl">🌐 Site web officiel (optionnel)</label>
@@ -594,7 +611,7 @@
     <label class="lbl">👶 Kid-friendly ?</label>
     <select id="addKidFriendly">
       <option value="oui">👶 Oui — Kid-friendly</option>
-      <option value="non">🔞 Non — Plutôt adultes</option>
+      <option value="non">🙂 Non — Plutôt adultes</option>
     </select>
     <label class="lbl">Spécialité / Cuisine / Produits</label>
     <input type="text" id="addCuisine" placeholder="Ex: Italien, Français, Végétarien, Viande, Pizza..." />
@@ -628,9 +645,9 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 let catalog = { updatedAt: "", chateaux: [], tours: [], events: [] };
-let userState = JSON.parse(localStorage.getItem("tours_v54_state") || localStorage.getItem("tours_v53_state") || "{}");
-let customPlaces = JSON.parse(localStorage.getItem("tours_v54_custom") || localStorage.getItem("tours_v53_custom") || '{"sorties":[],"tours":[]}');
-let liveCache = JSON.parse(localStorage.getItem("tours_v54_live_cache") || localStorage.getItem("tours_v53_live_cache") || '{"sorties":[],"tours":[]}');
+let userState = JSON.parse(localStorage.getItem("tours_v55_state") || localStorage.getItem("tours_v54_state") || "{}");
+let customPlaces = JSON.parse(localStorage.getItem("tours_v55_custom") || localStorage.getItem("tours_v54_custom") || '{"sorties":[],"tours":[]}');
+let liveCache = JSON.parse(localStorage.getItem("tours_v55_live_cache") || localStorage.getItem("tours_v54_live_cache") || '{"sorties":[],"tours":[]}');
 let sortieFilter = "all";
 let toursFilter = "all";
 let cuisineFilter = "all";
@@ -648,8 +665,91 @@ const ZONE_PRESETS = {
   grand_val_de_loire: { bounds: [47.05, -0.65, 47.75, 1.75], view: [47.38, 0.55], zoom: 8 }
 };
 
-const FALLBACK_SORTIE_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="800" height="400" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="30" font-weight="bold">🧭 Sortie • Lieu • Découverte</text></svg>`);
-const FALLBACK_FOOD_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#92400e"/><stop offset="100%" stop-color="#451a03"/></linearGradient></defs><rect width="800" height="400" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#fef3c7" font-family="sans-serif" font-size="30" font-weight="bold">🍽️ Nourriture • Épicerie • Resto</text></svg>`);
+/* Illustrations visuelles riches et thématiques (SVG haute qualité intégrés, 100% fiables hors-ligne et en ligne, sans blocage CORS) */
+function makeIllustration(bg1, bg2, accent, icon, title, subtitle) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+    <defs>
+      <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="${bg1}"/>
+        <stop offset="100%" stop-color="${bg2}"/>
+      </linearGradient>
+    </defs>
+    <rect width="900" height="420" fill="url(#bg)"/>
+    <circle cx="770" cy="85" r="140" fill="${accent}" fill-opacity="0.16"/>
+    <circle cx="130" cy="360" r="170" fill="${accent}" fill-opacity="0.12"/>
+    <rect x="36" y="36" width="828" height="348" rx="22" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+    <text x="450" y="155" text-anchor="middle" font-size="74">${icon}</text>
+    <text x="450" y="242" text-anchor="middle" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="34" font-weight="800">${escapeXml(title)}</text>
+    <text x="450" y="286" text-anchor="middle" fill="#ffffff" fill-opacity="0.82" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="20">${escapeXml(subtitle)}</text>
+  </svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+
+function escapeXml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function getPlaceIllustration(item, isSortie) {
+  if (Array.isArray(item.photos) && item.photos.length > 0) {
+    return { src: item.photos[0], caption: "📸 Photo perso" };
+  }
+  if (item.image && String(item.image).trim().startsWith("http")) {
+    return { src: item.image, caption: "📷 Photo lieu" };
+  }
+
+  const placeName = (item.name || (isSortie ? "Lieu de sortie" : "Adresse")).slice(0, 38);
+  const placeArea = (item.city || item.area || "Val de Loire").slice(0, 42);
+
+  if (isSortie) {
+    const cat = item.category || "loisir";
+    if (cat === "chateau") {
+      return { src: makeIllustration("#1e293b", "#1e3a8a", "#fbbf24", "🏰", placeName, `${placeArea} • Patrimoine & Château`), caption: "🏰 Patrimoine" };
+    }
+    if (cat === "musee") {
+      return { src: makeIllustration("#1e1b4b", "#4338ca", "#a5b4fc", "🖼️", placeName, `${placeArea} • Musée & Galerie`), caption: "🖼️ Culture" };
+    }
+    if (cat === "theatre") {
+      return { src: makeIllustration("#31102f", "#831843", "#f472b6", "🎭", placeName, `${placeArea} • Théâtre & Scène`), caption: "🎭 Spectacle" };
+    }
+    if (cat === "patrimoine_place") {
+      return { src: makeIllustration("#1e293b", "#334155", "#93c5fd", "⛪", placeName, `${placeArea} • Place, Église & Patrimoine`), caption: "⛪ Lieu & Place" };
+    }
+    if (cat === "nature") {
+      return { src: makeIllustration("#064e3b", "#15803d", "#86efac", "🌳", placeName, `${placeArea} • Parc, Jardin & Nature`), caption: "🌳 Nature" };
+    }
+    if (cat === "insolite") {
+      return { src: makeIllustration("#451a03", "#b45309", "#fde68a", "✨", placeName, `${placeArea} • Découverte insolite`), caption: "✨ Insolite" };
+    }
+    return { src: makeIllustration("#0f172a", "#0369a1", "#7dd3fc", "🧭", placeName, `${placeArea} • Sortie & Activité`), caption: "🧭 Sortie" };
+  }
+
+  const tags = item.tags || [];
+  const cText = `${item.name || ""} ${item.cuisine || ""} ${item.specialty || ""}`.toLowerCase();
+
+  if (tags.includes("bar") || /bar|pub|cocktail|cave|bière|vin|apéro/.test(cText)) {
+    return { src: makeIllustration("#27091c", "#701a75", "#f0abfc", "🍸", placeName, `${placeArea} • Bar & Apéro`), caption: "🍸 Bar / Apéro" };
+  }
+  if (/pizza|pizzeria|italien|italian|pasta|sicilien/.test(cText)) {
+    return { src: makeIllustration("#450a0a", "#b91c1c", "#fca5a5", "🍕", placeName, `${placeArea} • Cuisine Italienne`), caption: "🍕 Italien" };
+  }
+  if (tags.includes("snack_rapide") || /burger|kebab|tacos|snack|frites/.test(cText)) {
+    return { src: makeIllustration("#451a03", "#c2410c", "#fdba74", "🍔", placeName, `${placeArea} • Burgers & Snack`), caption: "🍔 Snack / Burger" };
+  }
+  if (tags.includes("boulangerie_patisserie") || tags.includes("douceurs") || /boulangerie|pâtisserie|patisserie|glace|chocolat|thé|cake/.test(cText)) {
+    return { src: makeIllustration("#4a192c", "#9d174d", "#fbcfe8", "🥐", placeName, `${placeArea} • Boulangerie & Douceurs`), caption: "🥐 Douceurs" };
+  }
+  if (tags.includes("epicerie") || tags.includes("marche_traiteur") || /épicerie|epicerie|marché|marche|fromage|boucherie|primeur|bio|vrac|local/.test(cText)) {
+    return { src: makeIllustration("#14532d", "#166534", "#86efac", "🛒", placeName, `${placeArea} • Épicerie & Produits`), caption: "🛒 Épicerie" };
+  }
+  if (tags.includes("pose_discussion") || tags.includes("cocooning") || /café|cafe|coffee|salon/.test(cText)) {
+    return { src: makeIllustration("#2c1810", "#78350f", "#fcd34d", "☕", placeName, `${placeArea} • Café & Détente`), caption: "☕ Café / Salon" };
+  }
+  return { src: makeIllustration("#1e293b", "#92400e", "#fde68a", "🍽️", placeName, `${placeArea} • Restaurant & Table`), caption: "🍽️ Restaurant" };
+}
 
 function scrollChips(containerId, delta) {
   const el = document.getElementById(containerId);
@@ -677,7 +777,6 @@ function resolveWebsiteUrl(item) {
   return normalizeUrl(w);
 }
 
-/* Estimation ouverte / fermée à l'instant T à partir d'opening_hours OSM ou libellés FR */
 function getOpenStatusInfo(openingHours) {
   const raw = (openingHours || "").trim();
   if (!raw) return { state: "unknown", label: "🕒 Horaires à vérifier", detail: "Horaires non précisés" };
@@ -690,7 +789,7 @@ function getOpenStatusInfo(openingHours) {
   }
 
   const now = new Date();
-  const dayIdx = now.getDay(); // 0=Sun..6=Sat
+  const dayIdx = now.getDay();
   const curMinutes = now.getHours() * 60 + now.getMinutes();
 
   const dayMap = {
@@ -725,10 +824,8 @@ function getOpenStatusInfo(openingHours) {
     return dayMap[t] === dayIdx;
   }
 
-  // Recherche plages horaires HH:MM-HH:MM ou HHhMM-HHhMM
   const timeRanges = [...raw.matchAll(/(\d{1,2})[:hH](\d{2})?\s*[-–à]\s*(\d{1,2})[:hH](\d{2})?/g)];
   if (timeRanges.length > 0) {
-    // Vérifie si des jours sont mentionnés avant les horaires
     const dayPrefix = raw.split(/\d{1,2}[:hH]/)[0];
     const dayTokens = dayPrefix.split(/[,;]/).map(s => s.trim()).filter(Boolean);
     const hasDayTokens = dayTokens.some(tok => dayMap[tok.toLowerCase().replace(/\.$/, "").split(/[-–]/)[0]] !== undefined);
@@ -746,7 +843,7 @@ function getOpenStatusInfo(openingHours) {
       const min2 = m[4] ? parseInt(m[4], 10) : 0;
       const start = h1 * 60 + min1;
       let end = h2 * 60 + min2;
-      if (end <= start) end += 24 * 60; // passe minuit (ex: 18:00-01:00)
+      if (end <= start) end += 24 * 60;
       const testNow = (curMinutes < start && end > 24 * 60) ? curMinutes + 24 * 60 : curMinutes;
       if (testNow >= start && testNow <= end) {
         return { state: "open", label: "🟢 Ouvert maintenant", detail: raw };
@@ -796,7 +893,7 @@ async function runOverpassFetch(kind, s, w, n, e, btn = null, silent = false) {
     let query = "";
     if (kind === "sorties") {
       query = `[out:json][timeout:55];(
-        node["historic"~"castle|manor|monument|ruins|fort|palace|archaeological_site|mine|church|cathedral|chapel|wayside_cross|memorial"](${s},${w},${n},${e});
+        node["historic"~"castle|manor|monument|ruins|fort|palace|archaeological_site|mine|church|cathedral|chapel|memorial"](${s},${w},${n},${e});
         way["historic"~"castle|manor|monument|ruins|fort|palace|archaeological_site|mine|church|cathedral|chapel|memorial"](${s},${w},${n},${e});
         node["amenity"~"place_of_worship|theatre|arts_centre|cinema|library|fountain|townhall"](${s},${w},${n},${e});
         way["amenity"~"place_of_worship|theatre|arts_centre|cinema|library|fountain|townhall"](${s},${w},${n},${e});
@@ -952,7 +1049,7 @@ async function runOverpassFetch(kind, s, w, n, e, btn = null, silent = false) {
     liveCache.sorties = liveCache.sorties.slice(-3500);
     liveCache.tours = liveCache.tours.slice(-4500);
     try {
-      localStorage.setItem("tours_v54_live_cache", JSON.stringify(liveCache));
+      localStorage.setItem("tours_v55_live_cache", JSON.stringify(liveCache));
     } catch (e) {}
 
     renderAll(false);
@@ -1044,7 +1141,7 @@ async function loadData() {
   } catch (e) {
     console.warn("Offline mode");
   }
-  document.getElementById("geminiKey").value = localStorage.getItem("tours_v54_gemini_key") || localStorage.getItem("tours_v53_gemini_key") || "";
+  document.getElementById("geminiKey").value = localStorage.getItem("tours_v55_gemini_key") || localStorage.getItem("tours_v54_gemini_key") || "";
   initMaps();
   renderAll(false);
   fetchLiveZone("sorties", null, true);
@@ -1052,7 +1149,7 @@ async function loadData() {
 }
 
 function forceReload() { loadData(); }
-function saveApiKey() { localStorage.setItem("tours_v54_gemini_key", document.getElementById("geminiKey").value.trim()); }
+function saveApiKey() { localStorage.setItem("tours_v55_gemini_key", document.getElementById("geminiKey").value.trim()); }
 
 function compressImage(file, maxWidth = 900, quality = 0.72) {
   return new Promise((resolve) => {
@@ -1340,7 +1437,7 @@ function openStatusBadge(openingHours) {
 
 function kidBadge(val) {
   if (val === "oui") return `<span class="badge kid-yes">👶 Kid-friendly</span>`;
-  if (val === "non") return `<span class="badge kid-no">🔞 Plutôt adultes</span>`;
+  if (val === "non") return `<span class="badge kid-no">🙂 Plutôt adultes</span>`;
   return "";
 }
 
@@ -1363,7 +1460,7 @@ function quickToggleVisited(kind, id) {
     status: nextStatus,
     date: nextStatus === "done" && !cur.date ? new Date().toISOString().slice(0, 10) : (cur.date || "")
   };
-  localStorage.setItem("tours_v54_state", JSON.stringify(userState));
+  localStorage.setItem("tours_v55_state", JSON.stringify(userState));
   renderAll(false);
 }
 
@@ -1426,12 +1523,15 @@ function renderSorties(shouldFitMap = false) {
 
   document.getElementById("listSorties").innerHTML = list.slice(0, 150).map(c => {
     const photos = c.photos || [];
-    const coverImg = photos[0] || c.image || FALLBACK_SORTIE_SVG;
+    const illust = getPlaceIllustration(c, true);
     const isVisited = c.status === "done";
     const isSelected = c.id === selectedPlaceId.sorties;
     return `
     <div id="card_sortie_${c.id}" class="card ${isVisited ? "is-visited" : ""} ${isSelected ? "is-selected" : ""}">
-      <img class="card-cover" src="${coverImg}" alt="${c.name}" loading="lazy" onerror="this.src='${FALLBACK_SORTIE_SVG}'" />
+      <div class="card-cover-wrap">
+        <img class="card-cover" src="${illust.src}" alt="${c.name}" loading="lazy" onclick="openLightbox(this.src)" />
+        <span class="card-photo-caption">${illust.caption}</span>
+      </div>
       <div class="card-body">
         <div class="card-top">
           <h3 class="card-title">${c.name}</h3>
@@ -1495,12 +1595,15 @@ function renderTours(shouldFitMap = false) {
 
   document.getElementById("listTours").innerHTML = list.slice(0, 150).map(t => {
     const photos = t.photos || [];
-    const coverImg = photos[0] || t.image || FALLBACK_FOOD_SVG;
+    const illust = getPlaceIllustration(t, false);
     const isVisited = t.status === "done";
     const isSelected = t.id === selectedPlaceId.tours;
     return `
     <div id="card_tours_${t.id}" class="card ${isVisited ? "is-visited" : ""} ${isSelected ? "is-selected" : ""}">
-      <img class="card-cover" src="${coverImg}" alt="${t.name}" loading="lazy" onerror="this.src='${FALLBACK_FOOD_SVG}'" />
+      <div class="card-cover-wrap">
+        <img class="card-cover" src="${illust.src}" alt="${t.name}" loading="lazy" onclick="openLightbox(this.src)" />
+        <span class="card-photo-caption">${illust.caption}</span>
+      </div>
       <div class="card-body">
         <div class="card-top">
           <h3 class="card-title">${isVisited ? "✅ " : ""}${t.name}</h3>
@@ -1634,7 +1737,7 @@ function saveEdit() {
     photos: [...tempEditPhotos]
   };
   try {
-    localStorage.setItem("tours_v54_state", JSON.stringify(userState));
+    localStorage.setItem("tours_v55_state", JSON.stringify(userState));
   } catch (e) {
     alert("Stockage local plein : supprimez quelques anciennes photos.");
   }
@@ -1688,7 +1791,7 @@ function saveNewPlace() {
     });
   }
   try {
-    localStorage.setItem("tours_v54_custom", JSON.stringify(customPlaces));
+    localStorage.setItem("tours_v55_custom", JSON.stringify(customPlaces));
   } catch (e) {
     alert("Stockage local plein.");
   }
@@ -1731,7 +1834,7 @@ function openGeminiWithPrompt() {
 async function runSmartReco() {
   const out = document.getElementById("iaOutput");
   out.style.display = "block";
-  const key = localStorage.getItem("tours_v54_gemini_key");
+  const key = localStorage.getItem("tours_v55_gemini_key");
   const mode = document.getElementById("iaMode").value;
   const envie = document.getElementById("iaPrompt").value.toLowerCase();
 
