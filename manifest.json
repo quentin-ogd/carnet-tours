@@ -1,6 +1,6 @@
 {
-  "name": "Carnet Sorties & Adresses",
-  "short_name": "Sorties V5.6",
+  "name": "Nouveaux Repères • Sorties & Adresses",
+  "short_name": "Repères",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
