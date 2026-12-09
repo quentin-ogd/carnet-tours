@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-09 21:05 UTC",
   "chateaux": [
     {
       "id": "p_place_plumereau",
@@ -34,7 +34,7 @@
       "name": "Musée des Beaux-Arts de Tours",
       "city": "Cathédrale, Tours",
       "lat": 47.3968,
-      "lng": 0.6940,
+      "lng": 0.694,
       "category": "musee",
       "kidFriendly": "oui",
       "visitHours": 2.0,
@@ -92,12 +92,16 @@
       "name": "Les Halles de Tours",
       "area": "Les Halles, Tours",
       "lat": 47.3886,
-      "lng": 0.6840,
+      "lng": 0.684,
       "price": "€€",
       "cuisine": "Épicerie, Français, Viande, Fromages & Produits locaux",
       "kidFriendly": "oui",
       "openingHours": "Tu-Su 06:30-13:30",
-      "tags": ["epicerie", "marche_traiteur", "resto"],
+      "tags": [
+        "epicerie",
+        "marche_traiteur",
+        "resto"
+      ],
       "specialty": "Épicerie, charcuterie, fromages, rillons, primeurs et produits locaux.",
       "menuInfo": "Produits frais, épicerie fine et assiettes sur le pouce."
     },
@@ -111,7 +115,12 @@
       "cuisine": "Italien (Sicilien), Végétarien & Café",
       "kidFriendly": "oui",
       "openingHours": "Tu-Sa 10:00-19:00",
-      "tags": ["resto", "pose_discussion", "douceurs", "terrasse"],
+      "tags": [
+        "resto",
+        "pose_discussion",
+        "douceurs",
+        "terrasse"
+      ],
       "specialty": "Spécialités italiennes/siciliennes, options végétariennes, espresso et douceurs.",
       "menuInfo": "Assiettes italiennes ~9–16 €, douceurs & cafés ~3,50–7 €."
     },
@@ -125,7 +134,11 @@
       "cuisine": "Burgers, Viande, Frites",
       "kidFriendly": "oui",
       "openingHours": "Mo-Su 11:45-14:30, 18:45-22:30",
-      "tags": ["resto", "snack_rapide", "bruyant"],
+      "tags": [
+        "resto",
+        "snack_rapide",
+        "bruyant"
+      ],
       "specialty": "Burgers maison et frites.",
       "menuInfo": "Burgers & frites ~12–18 €."
     },
@@ -139,7 +152,13 @@
       "cuisine": "Végétarien, Végétal, Café & Brunch",
       "kidFriendly": "oui",
       "openingHours": "We-Su 09:30-17:00",
-      "tags": ["cocooning", "pose_discussion", "brunch", "douceurs", "resto"],
+      "tags": [
+        "cocooning",
+        "pose_discussion",
+        "brunch",
+        "douceurs",
+        "resto"
+      ],
       "specialty": "Cuisine végétarienne / végétale, pâtisseries et brunch.",
       "menuInfo": "Assiettes végétales, douceurs & boissons ~5–18 €."
     }
