@@ -28,7 +28,7 @@ try:
     req = urllib.request.Request(
         "https://overpass-api.de/api/interpreter",
         data=urllib.parse.urlencode({"data": sortie_query}).encode("utf-8"),
-        headers={"User-Agent": "CarnetToursBot/5.5"}
+        headers={"User-Agent": "CarnetToursBot/5.6"}
     )
     with urllib.request.urlopen(req, timeout=75) as resp:
         osm_ch = json.loads(resp.read().decode("utf-8"))
@@ -109,7 +109,7 @@ try:
     req = urllib.request.Request(
         "https://overpass-api.de/api/interpreter",
         data=urllib.parse.urlencode({"data": overpass_query}).encode("utf-8"),
-        headers={"User-Agent": "CarnetToursBot/5.5"}
+        headers={"User-Agent": "CarnetToursBot/5.6"}
     )
     with urllib.request.urlopen(req, timeout=75) as resp:
         osm = json.loads(resp.read().decode("utf-8"))
@@ -166,7 +166,7 @@ try:
             img_url = ""
             if tags.get("wikimedia_commons"):
                 fname = urllib.parse.quote(tags["wikimedia_commons"].replace("File:", ""))
-                img_url = f"https://commons.wikimedia.org/wiki/Special:FilePath/{fname}?width=800"
+                img_url = f"https://commons.wikimedia.org/wiki/Special:FilePath/{fname}?width=900"
             elif tags.get("image", "").startswith("http"):
                 img_url = tags["image"]
 
