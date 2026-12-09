@@ -349,6 +349,7 @@
     <div class="zone-bar">
       <span style="font-size:12.5px;font-weight:700;">🌍 Ville / Périmètre :</span>
       <select id="zonePresetSorties" onchange="applyZonePreset('sorties', this.value)">
+        <option value="all">Tous les périmètres chargés</option>
         <option value="tours_centre">Tours & alentours (centre)</option>
         <option value="touraine_large">Touraine & Val de Loire (Tours, Amboise, Blois, Chambord, Chinon)</option>
         <option value="paris_idf">Paris & Île-de-France</option>
@@ -422,6 +423,7 @@
     <div class="zone-bar">
       <span style="font-size:12.5px;font-weight:700;">🌍 Ville / Périmètre :</span>
       <select id="zonePresetTours" onchange="applyZonePreset('tours', this.value)">
+        <option value="all">Tous les périmètres chargés</option>
         <option value="tours_centre">Tours & alentours (centre)</option>
         <option value="touraine_large">Touraine & Val de Loire (Tours, Amboise, Blois, Chinon...)</option>
         <option value="paris_idf">Paris & Île-de-France</option>
@@ -685,6 +687,7 @@ let inflightCoverSearches = new Set();
 let sortieFilter = "all";
 let toursFilter = "all";
 let cuisineFilter = "all";
+let selectedZone = { sorties: "all", tours: "all" };
 let selectedPlaceId = { sorties: null, tours: null };
 let filterByMapBounds = { sorties: false, tours: false };
 let mapSorties = null, mapTours = null;
@@ -948,12 +951,31 @@ function getOpenStatusInfo(openingHours) {
   return { state: "unknown", label: "🕒 Horaires indiqués", detail: raw };
 }
 
+
+function matchesSelectedZone(item, tabKind) {
+  const zKey = selectedZone[tabKind] || "all";
+  if (!zKey || zKey === "all") return true;
+  if (item.zone && item.zone === zKey) return true;
+  const preset = ZONE_PRESETS[zKey];
+  if (!preset || !Array.isArray(preset.bounds) || preset.bounds.length !== 4) return true;
+  const [south, west, north, east] = preset.bounds;
+  if (typeof item.lat === "number" && typeof item.lng === "number") {
+    return item.lat >= south && item.lat <= north && item.lng >= west && item.lng <= east;
+  }
+  return true;
+}
+
 function applyZonePreset(kind, key) {
+  selectedZone[kind] = key || "all";
   const preset = ZONE_PRESETS[key];
-  if (!preset) return;
   const targetMap = kind === "sorties" ? mapSorties : mapTours;
-  if (targetMap) {
+  if (preset && targetMap) {
     targetMap.setView(preset.view, preset.zoom);
+  }
+  if (kind === "sorties") {
+    renderSorties(false);
+  } else {
+    renderTours(false);
   }
 }
 
@@ -1604,6 +1626,7 @@ function renderSorties(shouldFitMap = false) {
   const all = getAllSorties();
 
   let list = all.filter(c => {
+    if (c.id !== selectedPlaceId.sorties && !matchesSelectedZone(c, "sorties")) return false;
     const hay = `${c.name} ${c.city || ""} ${c.highlights || ""} ${labelSortieCat(c.category)}`.toLowerCase();
     if (q && !hay.includes(q)) return false;
 
@@ -1675,6 +1698,7 @@ function renderTours(shouldFitMap = false) {
   const all = getAllTours();
 
   let list = all.filter(t => {
+    if (t.id !== selectedPlaceId.tours && !matchesSelectedZone(t, "tours")) return false;
     const hay = `${t.name} ${t.area || ""} ${t.cuisine || ""} ${t.specialty || ""} ${t.menuInfo || ""} ${(t.tags||[]).join(" ")}`.toLowerCase();
     if (q && !hay.includes(q)) return false;
     if (toursFilter === "done" && t.status !== "done") return false;
