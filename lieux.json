@@ -13,6 +13,7 @@
       "brunchInfo": "Restauration & salon de thé à proximité",
       "ticketPrice": "Château + Jardins : 14 € (Réduit 8 €) | Jardins seuls : 8,50 €",
       "openingHours": "Tous les jours • 9h–17h30 (hiver) / 9h–19h (été)",
+      "website": "https://www.chateauvillandry.fr/",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau_de_Villandry_02.jpg?width=900",
       "highlights": "Jardins Renaissance en terrasses."
     },
@@ -28,6 +29,7 @@
       "brunchInfo": "Cafés, bistrots & crêperies dans le bourg",
       "ticketPrice": "Plein tarif : 13 € | Gratuit -26 ans (UE)",
       "openingHours": "Tous les jours • 10h–17h15 (hiver) / 9h30–19h (été)",
+      "website": "https://www.azay-le-rideau.fr/",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau_d%27Azay-le-Rideau_-_vue_sud-est.jpg?width=900",
       "highlights": "Château Renaissance posé sur l'Indre."
     },
@@ -43,6 +45,7 @@
       "brunchInfo": "Restaurant & salon de thé sur le domaine",
       "ticketPrice": "Plein tarif : 17 € | Réduit / Étudiant : 14 €",
       "openingHours": "Ouvert 365j/365 • 9h30–17h (hiver) / 9h–19h30 (été)",
+      "website": "https://www.chenonceau.com/",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chateau_de_Chenonceau_2008E.jpg?width=900",
       "highlights": "Galerie sur le Cher et jardins."
     },
@@ -58,6 +61,7 @@
       "brunchInfo": "Brunchs selon saisons dans les adresses d'Amboise",
       "ticketPrice": "Adulte : 16,40 € | Étudiant : 14,10 € | Enfant : 10,50 €",
       "openingHours": "Tous les jours • 9h–16h45 (hiver) / 9h–19h (été)",
+      "website": "https://www.chateau-amboise.com/",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau_d%27Amboise_01.jpg?width=900",
       "highlights": "Vue panoramique sur la Loire et chapelle Saint-Hubert."
     },
@@ -73,6 +77,7 @@
       "brunchInfo": "Restaurant L'Auberge du Prieuré sur place",
       "ticketPrice": "Adulte : ~21,50 € | Étudiant : ~17,50 €",
       "openingHours": "Tous les jours • 10h–18h (hiver) / 9h–19h (été)",
+      "website": "https://vinci-closluce.com/",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Clos_Luc%C3%A9_Amboise.jpg?width=900",
       "highlights": "Demeure de Léonard de Vinci et machines interactives."
     },
@@ -88,6 +93,7 @@
       "brunchInfo": "Offres restauration & événements ponctuels sur le domaine",
       "ticketPrice": "Plein tarif : 19 € (hors spectacles/événements) | Gratuit -26 ans (UE)",
       "openingHours": "Tous les jours • 9h–17h (hiver) / 9h–18h (été)",
+      "website": "https://www.chambord.org/",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chambord_chateau_01.jpg?width=900",
       "highlights": "Escalier à double révolution et parc forestier."
     },
@@ -103,6 +109,7 @@
       "brunchInfo": "Salon de thé & restauration légère sur place",
       "ticketPrice": "Château + Jardins : ~15 € (avec expo Moulinsart ~19,50 €)",
       "openingHours": "Tous les jours • 9h15–17h (hiver) / 9h15–18h30 (été)",
+      "website": "https://www.chateau-cheverny.com/",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chateau_de_Cheverny.jpg?width=900",
       "highlights": "Intérieurs meublés d'époque et jardins."
     },
@@ -118,6 +125,7 @@
       "brunchInfo": "Cafés & restaurants en centre-ville de Blois",
       "ticketPrice": "Plein tarif : 14,50 € | Réduit : 10 €",
       "openingHours": "Tous les jours • 10h–17h (hiver) / 9h–19h (été)",
+      "website": "https://www.chateaudeblois.fr/",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chateau_de_Blois_01.jpg?width=900",
       "highlights": "Quatre styles architecturaux du Moyen Âge au XVIIe siècle."
     },
@@ -133,6 +141,7 @@
       "brunchInfo": "Cafés & restauration du domaine (selon saison)",
       "ticketPrice": "Plein tarif : ~20 € (Château + Parc + Festival des Jardins)",
       "openingHours": "Tous les jours • 10h–17h30 (hiver) / 10h–19h30 (été)",
+      "website": "https://domaine-chaumont.fr/",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chateau_de_Chaumont-sur-Loire.jpg?width=900",
       "highlights": "Château dominant la Loire et Festival International des Jardins."
     },
@@ -148,6 +157,7 @@
       "brunchInfo": "Restaurants & cafés dans la cité médiévale",
       "ticketPrice": "Cité Royale : ~13,50 € | Réduit : ~10,50 €",
       "openingHours": "Tous les jours • 9h30–17h (hiver) / 9h–19h (été)",
+      "website": "https://www.citeroyaleloches.fr/",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Loches_donjon_01.jpg?width=900",
       "highlights": "Donjon roman massif et Logis Royal d'Agnès Sorel."
     },
@@ -163,6 +173,7 @@
       "brunchInfo": "Cafés & bistrots dans le centre de Chinon",
       "ticketPrice": "Plein tarif : ~11,50 € | Gratuit -26 ans (UE)",
       "openingHours": "Tous les jours • 9h30–17h (hiver) / 9h30–19h (été)",
+      "website": "https://www.forteressechinon.fr/",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Forteresse_royale_de_Chinon.jpg?width=900",
       "highlights": "Forteresse surplombant la Vienne et histoire de Jeanne d'Arc."
     },
@@ -178,6 +189,7 @@
       "brunchInfo": "Salon de thé / restauration légère sur place",
       "ticketPrice": "Plein tarif : ~16 € | Réduit / Enfant : ~6–14 €",
       "openingHours": "Ouvert de fév. à nov. • 10h–17h30/18h30 selon saison",
+      "website": "https://www.chateaudusse.fr/",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chateau_d%27Usse_01.jpg?width=900",
       "highlights": "Château féerique ayant inspiré La Belle au bois dormant."
     },
@@ -193,6 +205,7 @@
       "brunchInfo": "Marché dominical au pied du château",
       "ticketPrice": "Plein tarif : 12 € | Réduit : 9,50 €",
       "openingHours": "Tous les jours • 10h–17h (hiver) / 9h30–18h30 (été)",
+      "website": "https://www.chateau-de-langeais.com/",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chateau_de_Langeais_2013.jpg?width=900",
       "highlights": "Pont-levis et salle des mariages historiques."
     },

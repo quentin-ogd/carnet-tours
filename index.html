@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0f172a" />
-  <title>Carnet Tours & Châteaux V4.4</title>
+  <title>Carnet Tours & Châteaux V4.5</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
@@ -256,7 +256,7 @@
       <span class="meta" id="chateauCountLabel">Carte des châteaux</span>
       <div style="display:flex;gap:6px;">
         <button class="btn btn-outline" onclick="locateUser('chateaux')">🎯 Ma position GPS</button>
-        <button class="btn btn-outline" onclick="toggleMapBoundsFilter('chateaux', this)">🗺️ Filtrer zone carte</button>
+        <button class="btn btn-outline" id="btnMapBoundsChateaux" onclick="toggleMapBoundsFilter('chateaux', this)">🗺️ Zone visible : OFF</button>
       </div>
     </div>
     <div id="mapChateaux" class="map-box"></div>
@@ -332,7 +332,7 @@
   <section id="sec-events" class="section">
     <div class="ia-box">
       <h3 style="margin:0 0 6px;">📅 Événements Châteaux & Val de Loire</h3>
-      <p class="meta">Programmations culturelles et événements locaux mis à jour automatiquement.</p>
+      <p class="meta">Mise à jour quotidienne automatique tous les matins via OpenStreetMap & OpenAgenda.</p>
       <button class="btn btn-outline" onclick="forceReload()">🔄 Actualiser le catalogue maintenant</button>
     </div>
     <div id="listEvents"></div>
@@ -440,8 +440,8 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 let catalog = { updatedAt: "", chateaux: [], tours: [], events: [] };
-let userState = JSON.parse(localStorage.getItem("tours_v44_state") || "{}");
-let customPlaces = JSON.parse(localStorage.getItem("tours_v44_custom") || '{"chateaux":[],"tours":[]}');
+let userState = JSON.parse(localStorage.getItem("tours_v45_state") || "{}");
+let customPlaces = JSON.parse(localStorage.getItem("tours_v45_custom") || '{"chateaux":[],"tours":[]}');
 let chateauFilter = "all";
 let toursFilter = "all";
 let filterByMapBounds = { chateaux: false, tours: false };
@@ -451,7 +451,7 @@ let userGeoMarkerChateaux = null, userGeoMarkerTours = null;
 let tempEditPhotos = [];
 let tempAddPhotos = [];
 
-const FALLBACK_CHATEAU_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="800" height="400" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="32" font-weight="bold">🏰 Château du Val de Loire</text></svg>`);
+const FALLBACK_CHATEAU_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="800" height="400" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="32" font-weight="bold">🏰 Château & Domaine</text></svg>`);
 const FALLBACK_FOOD_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#92400e"/><stop offset="100%" stop-color="#451a03"/></linearGradient></defs><rect width="800" height="400" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#fef3c7" font-family="sans-serif" font-size="30" font-weight="bold">🍽️ Café • Resto • Bar</text></svg>`);
 
 async function loadData() {
@@ -459,17 +459,17 @@ async function loadData() {
     const res = await fetch("lieux.json?t=" + Date.now());
     catalog = await res.json();
     document.getElementById("lastSync").textContent =
-      `MAJ ${catalog.updatedAt || "Aujourd'hui"} • ${(catalog.chateaux||[]).length} châteaux • ${(catalog.tours||[]).length + customPlaces.tours.length} adresses`;
+      `MAJ ${catalog.updatedAt || "Aujourd'hui"} • ${(catalog.chateaux||[]).length + customPlaces.chateaux.length} châteaux • ${(catalog.tours||[]).length + customPlaces.tours.length} adresses`;
   } catch (e) {
     document.getElementById("lastSync").textContent = "Mode hors-ligne (données locales)";
   }
-  document.getElementById("geminiKey").value = localStorage.getItem("tours_v44_gemini_key") || "";
+  document.getElementById("geminiKey").value = localStorage.getItem("tours_v45_gemini_key") || "";
   initMaps();
   renderAll(true);
 }
 
 function forceReload() { loadData(); }
-function saveApiKey() { localStorage.setItem("tours_v44_gemini_key", document.getElementById("geminiKey").value.trim()); }
+function saveApiKey() { localStorage.setItem("tours_v45_gemini_key", document.getElementById("geminiKey").value.trim()); }
 
 function compressImage(file, maxWidth = 900, quality = 0.72) {
   return new Promise((resolve) => {
@@ -548,7 +548,7 @@ function toggleMapBoundsFilter(kind, btn) {
     btn.classList.toggle("btn-primary", filterByMapBounds.tours);
     renderTours(false);
   } else {
-    btn.textContent = filterByMapBounds.chateaux ? "🗺️ Zone visible : ON" : "🗺️ Filtrer zone carte";
+    btn.textContent = filterByMapBounds.chateaux ? "🗺️ Zone visible : ON" : "🗺️ Zone visible : OFF";
     btn.classList.toggle("btn-primary", filterByMapBounds.chateaux);
     renderChateaux(false);
   }
@@ -587,11 +587,11 @@ function updateMapMarkers(mapObj, markerList, items, isChateau, shouldFit = fals
   markerList.forEach(m => mapObj.removeLayer(m));
   markerList.length = 0;
   const bounds = [];
-  items.forEach(item => {
+  items.slice(0, 350).forEach(item => {
     if (typeof item.lat === "number" && typeof item.lng === "number") {
       const visited = item.status === "done";
       const m = L.circleMarker([item.lat, item.lng], {
-        radius: 7,
+        radius: 6.5,
         color: visited ? "#15803d" : (isChateau ? "#1e3a8a" : "#b45309"),
         fillColor: visited ? "#22c55e" : (isChateau ? "#3b82f6" : "#f59e0b"),
         fillOpacity: 0.9,
@@ -629,7 +629,7 @@ function setChateauFilter(f, btn) {
   chateauFilter = f;
   document.querySelectorAll("#sec-chateaux .chip").forEach(c => c.classList.remove("active"));
   btn.classList.add("active");
-  renderChateaux(true);
+  renderChateaux(false);
 }
 function setToursFilter(f, btn) {
   toursFilter = f;
@@ -652,7 +652,7 @@ function quickToggleVisited(kind, id) {
     status: nextStatus,
     date: nextStatus === "done" && !cur.date ? new Date().toISOString().slice(0, 10) : (cur.date || "")
   };
-  localStorage.setItem("tours_v44_state", JSON.stringify(userState));
+  localStorage.setItem("tours_v45_state", JSON.stringify(userState));
   renderAll(false);
 }
 
@@ -676,7 +676,7 @@ function renderChateaux(shouldFitMap = false) {
   document.getElementById("chateauCountLabel").textContent = `${list.length} château(x) affiché(s)`;
   updateMapMarkers(mapChateaux, markersChateaux, list, true, shouldFitMap);
 
-  document.getElementById("listChateaux").innerHTML = list.map(c => {
+  document.getElementById("listChateaux").innerHTML = list.slice(0, 120).map(c => {
     const photos = c.photos || [];
     const coverImg = photos[0] || c.image || FALLBACK_CHATEAU_SVG;
     const isVisited = c.status === "done";
@@ -690,8 +690,8 @@ function renderChateaux(shouldFitMap = false) {
         </div>
         <div class="badges">
           ${brunchBadge(c)}
-          <span class="badge">🚗 ${c.driveMin || "?"} min de Tours</span>
-          <span class="badge">⏱️ ~${c.visitHours || "?"}h</span>
+          <span class="badge">🚗 ${c.driveMin ? c.driveMin + " min" : "Val de Loire"}</span>
+          <span class="badge">⏱️ ~${c.visitHours || 2}h</span>
           ${c.rating ? `<span class="badge brunch-yes">⭐ ${c.rating}</span>` : ""}
         </div>
         <div class="meta">${c.city || ""} — ${c.highlights || ""}</div>
@@ -710,6 +710,7 @@ function renderChateaux(shouldFitMap = false) {
           <button class="btn ${isVisited ? "btn-outline" : "btn-success"}" onclick="quickToggleVisited('chateau','${c.id}')">${isVisited ? "↩️ Repasser à visiter" : "✅ Marquer visité"}</button>
           <button class="btn btn-primary" onclick="openEdit('chateau','${c.id}')">📸 Photos / Note / Date</button>
           <a class="btn btn-outline" href="https://maps.google.com/?q=${encodeURIComponent(c.name + ' ' + (c.city || ''))}" target="_blank">📍 Maps</a>
+          ${c.website ? `<a class="btn btn-outline" href="${c.website}" target="_blank">🌐 Site</a>` : ""}
         </div>
       </div>
     </div>`;
@@ -735,7 +736,7 @@ function renderTours(shouldFitMap = false) {
   document.getElementById("toursCountLabel").textContent = `${list.length} adresse(s) dans la zone`;
   updateMapMarkers(mapTours, markersTours, list, false, shouldFitMap);
 
-  document.getElementById("listTours").innerHTML = list.map(t => {
+  document.getElementById("listTours").innerHTML = list.slice(0, 120).map(t => {
     const photos = t.photos || [];
     const coverImg = photos[0] || t.image || FALLBACK_FOOD_SVG;
     const isVisited = t.status === "done";
@@ -769,6 +770,7 @@ function renderTours(shouldFitMap = false) {
           <button class="btn ${isVisited ? "btn-outline" : "btn-success"}" onclick="quickToggleVisited('tours','${t.id}')">${isVisited ? "↩️ Non fait" : "✅ Fait"}</button>
           <button class="btn btn-primary" onclick="openEdit('tours','${t.id}')">📸 Photos / Note / Date</button>
           <a class="btn btn-outline" href="https://maps.google.com/?q=${encodeURIComponent(t.name + ' ' + (t.area || ''))}" target="_blank">📍 Maps</a>
+          ${t.website ? `<a class="btn btn-outline" href="${t.website}" target="_blank">🌐 Site</a>` : ""}
         </div>
       </div>
     </div>`;
@@ -862,7 +864,7 @@ function saveEdit() {
     photos: [...tempEditPhotos]
   };
   try {
-    localStorage.setItem("tours_v44_state", JSON.stringify(userState));
+    localStorage.setItem("tours_v45_state", JSON.stringify(userState));
   } catch (e) {
     alert("Stockage local plein : supprimez quelques anciennes photos si besoin.");
   }
@@ -910,7 +912,7 @@ function saveNewPlace() {
     });
   }
   try {
-    localStorage.setItem("tours_v44_custom", JSON.stringify(customPlaces));
+    localStorage.setItem("tours_v45_custom", JSON.stringify(customPlaces));
   } catch (e) {
     alert("Stockage local plein.");
   }
@@ -924,8 +926,8 @@ function buildContextPrompt() {
   const mode = document.getElementById("iaMode").value;
   const date = document.getElementById("iaDate").value;
   const envie = document.getElementById("iaPrompt").value.trim();
-  const chateaux = getAllChateaux().map(c => `- ${c.name} (${c.city}, ${c.driveMin}min, ~${c.visitHours}h, tarif:${c.ticketPrice || "?"}, horaires:${c.openingHours || "?"}, brunch:${c.brunchStatus}, statut:${c.status || "todo"})`).join("\n");
-  const tours = getAllTours().slice(0, 60).map(t => `- ${t.name} [${t.price || "€€"}] (${t.area}, ${t.cuisine || ""}, horaires:${t.openingHours || "?"}, tags:${(t.tags||[]).join(",")}) — ${t.menuInfo || t.specialty}`).join("\n");
+  const chateaux = getAllChateaux().slice(0, 60).map(c => `- ${c.name} (${c.city}, ${c.driveMin ? c.driveMin + "min" : ""}, tarif:${c.ticketPrice || "?"}, horaires:${c.openingHours || "?"}, brunch:${c.brunchStatus}, statut:${c.status || "todo"})`).join("\n");
+  const tours = getAllTours().slice(0, 80).map(t => `- ${t.name} [${t.price || "€€"}] (${t.area}, ${t.cuisine || ""}, horaires:${t.openingHours || "?"}, tags:${(t.tags||[]).join(",")}) — ${t.menuInfo || t.specialty}`).join("\n");
 
   return `Aide-moi à choisir une sortie autour de Tours / Val de Loire.
 Mode : ${mode}
@@ -953,7 +955,7 @@ function openGeminiWithPrompt() {
 async function runSmartReco() {
   const out = document.getElementById("iaOutput");
   out.style.display = "block";
-  const key = localStorage.getItem("tours_v44_gemini_key");
+  const key = localStorage.getItem("tours_v45_gemini_key");
   const mode = document.getElementById("iaMode").value;
   const envie = document.getElementById("iaPrompt").value.toLowerCase();
 
