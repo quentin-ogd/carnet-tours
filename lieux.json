@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-09 13:29 UTC",
   "chateaux": [
     {
       "id": "ch_villandry",
@@ -229,7 +229,7 @@
       "name": "Château de Rochecotte",
       "city": "Saint-Patrice",
       "lat": 47.2842,
-      "lng": 0.3050,
+      "lng": 0.305,
       "driveMin": 35,
       "visitHours": 1.5,
       "brunchStatus": "oui",
@@ -295,7 +295,11 @@
       "price": "€€",
       "cuisine": "Coffee shop & Traiteur portugais",
       "openingHours": "Mar–Sam • 8h30–18h (fermé Dim–Lun)",
-      "tags": ["pose_discussion", "cocooning", "douceurs"],
+      "tags": [
+        "pose_discussion",
+        "cocooning",
+        "douceurs"
+      ],
       "specialty": "Café de spécialité, pastéis de nata et pâtisseries maison.",
       "menuInfo": "Cafés spécialité ~3–5 €, pastéis & douceurs ~3–7 €, formules goûter ~10–14 €."
     },
@@ -308,7 +312,12 @@
       "price": "€€",
       "cuisine": "Salon de thé, Pâtisserie & Brunch",
       "openingHours": "Mer–Dim • 10h–18h30 (Brunch Sam–Dim)",
-      "tags": ["pose_discussion", "cocooning", "douceurs", "brunch"],
+      "tags": [
+        "pose_discussion",
+        "cocooning",
+        "douceurs",
+        "brunch"
+      ],
       "specialty": "Pâtisseries fines faites maison et brunch du week-end.",
       "menuInfo": "Pâtisseries ~5–8 €, boissons chaudes ~4–6 €, brunch ~22–28 €."
     },
@@ -321,7 +330,10 @@
       "price": "€€",
       "cuisine": "Coffee shop & Pâtisserie",
       "openingHours": "Mar–Dim • 9h30–18h",
-      "tags": ["pose_discussion", "douceurs"],
+      "tags": [
+        "pose_discussion",
+        "douceurs"
+      ],
       "specialty": "Pause café et douceurs face à la cathédrale Saint-Gatien.",
       "menuInfo": "Boissons chaudes ~3,50–6 €, douceurs ~4–7 €."
     },
@@ -334,7 +346,11 @@
       "price": "€€",
       "cuisine": "Torréfacteur & Coffee shop",
       "openingHours": "Lun–Sam • 8h30–18h30",
-      "tags": ["pose_discussion", "teletravail", "douceurs"],
+      "tags": [
+        "pose_discussion",
+        "teletravail",
+        "douceurs"
+      ],
       "specialty": "Torréfaction locale, espressos/matchas et cookies maison.",
       "menuInfo": "Cafés & lattes ~3–5,50 €, cookies/gâteaux ~4–6 €."
     },
@@ -343,11 +359,14 @@
       "name": "Popé Coffee Spot",
       "area": "Centre / Gare, Tours",
       "lat": 47.3895,
-      "lng": 0.6930,
+      "lng": 0.693,
       "price": "€€",
       "cuisine": "Coffee shop & Choux maison",
       "openingHours": "Mar–Sam • 9h–18h",
-      "tags": ["pose_discussion", "douceurs"],
+      "tags": [
+        "pose_discussion",
+        "douceurs"
+      ],
       "specialty": "Spécialiste des choux à la crème maison et boissons gourmandes.",
       "menuInfo": "Choux à l'unité ~3,50–4,50 €, coffrets & boissons ~4–15 €."
     },
@@ -360,7 +379,12 @@
       "price": "€€",
       "cuisine": "Cuisine française & Brunch",
       "openingHours": "Mar–Dim • 9h–16h (Brunch week-end)",
-      "tags": ["resto", "brunch", "pose_discussion", "cocooning"],
+      "tags": [
+        "resto",
+        "brunch",
+        "pose_discussion",
+        "cocooning"
+      ],
       "specialty": "Assiettes de saison, plats maison le midi et brunch le week-end.",
       "menuInfo": "Plats midi ~14–20 €, brunch week-end ~22–26 €."
     },
@@ -373,7 +397,12 @@
       "price": "€€",
       "cuisine": "Cuisine italienne (Sicilienne) & Café",
       "openingHours": "Mar–Sam • 10h–19h",
-      "tags": ["resto", "pose_discussion", "douceurs", "terrasse"],
+      "tags": [
+        "resto",
+        "pose_discussion",
+        "douceurs",
+        "terrasse"
+      ],
       "specialty": "Spécialités siciliennes (sfincione), espresso et cannoli.",
       "menuInfo": "Sfincione & assiettes ~9–16 €, desserts & cafés ~3,50–7 €."
     },
@@ -381,12 +410,15 @@
       "id": "t_gens_heureux",
       "name": "Les Gens Heureux",
       "area": "Centre-Ville, Tours",
-      "lat": 47.3910,
-      "lng": 0.6860,
+      "lat": 47.391,
+      "lng": 0.686,
       "price": "€€",
       "cuisine": "Cuisine française bistronomique",
       "openingHours": "Mar–Sam • 12h–14h / 19h30–21h30",
-      "tags": ["resto", "pose_discussion"],
+      "tags": [
+        "resto",
+        "pose_discussion"
+      ],
       "specialty": "Cuisine bistronomique créative et produits de saison.",
       "menuInfo": "Menus & assiettes bistronomiques ~25–45 € selon formule."
     },
@@ -399,7 +431,10 @@
       "price": "€€€",
       "cuisine": "Cuisine française traditionnelle",
       "openingHours": "Mar–Dim midi • 12h–14h / 19h30–21h30",
-      "tags": ["resto", "cocooning"],
+      "tags": [
+        "resto",
+        "cocooning"
+      ],
       "specialty": "Table classique et généreuse de Touraine.",
       "menuInfo": "Menus & cartes ~32–55 €."
     },
@@ -412,7 +447,10 @@
       "price": "€€",
       "cuisine": "Cuisine thaïlandaise & française",
       "openingHours": "Mar–Sam • 12h–14h / 19h–22h",
-      "tags": ["resto", "pose_discussion"],
+      "tags": [
+        "resto",
+        "pose_discussion"
+      ],
       "specialty": "Saveurs thaïlandaises travaillées avec des produits locaux.",
       "menuInfo": "Entrées/plats ~13–24 €, menus découverte ~30–45 €."
     },
@@ -425,7 +463,10 @@
       "price": "€",
       "cuisine": "Burgers & Frites belges",
       "openingHours": "Lun–Dim • 11h45–14h30 / 18h45–22h30",
-      "tags": ["resto", "bruyant"],
+      "tags": [
+        "resto",
+        "bruyant"
+      ],
       "specialty": "Burgers maison et frites belges double cuisson.",
       "menuInfo": "Burgers & frites ~12–18 €."
     },
@@ -438,7 +479,11 @@
       "price": "€€",
       "cuisine": "Bar à cocktails & Tapas",
       "openingHours": "Mar–Sam • 18h–01h",
-      "tags": ["bar", "bruyant", "pose_discussion"],
+      "tags": [
+        "bar",
+        "bruyant",
+        "pose_discussion"
+      ],
       "specialty": "Cocktails créations, planches/tapas, ambiance animée.",
       "menuInfo": "Cocktails ~10–14 €, tapas & assiettes à partager ~8–16 €."
     },
@@ -451,7 +496,11 @@
       "price": "€€",
       "cuisine": "Bars, Bières, Vins & Planches",
       "openingHours": "Tous les jours • 11h–01h/02h",
-      "tags": ["bar", "bruyant", "terrasse"],
+      "tags": [
+        "bar",
+        "bruyant",
+        "terrasse"
+      ],
       "specialty": "Terrasses animées du Vieux-Tours, bières, vins de Loire et apéros.",
       "menuInfo": "Verres/pintes/cocktails ~5–13 €, planches ~10–18 €."
     },
@@ -464,7 +513,12 @@
       "price": "€€",
       "cuisine": "Végétal, Café & Brunch",
       "openingHours": "Mer–Dim • 9h30–17h",
-      "tags": ["cocooning", "pose_discussion", "brunch", "douceurs"],
+      "tags": [
+        "cocooning",
+        "pose_discussion",
+        "brunch",
+        "douceurs"
+      ],
       "specialty": "Pause végétale et gourmande près du jardin botanique.",
       "menuInfo": "Assiettes, pâtisseries & boissons ~5–18 €."
     },
@@ -477,7 +531,12 @@
       "price": "€€",
       "cuisine": "Café-librairie & Douceurs",
       "openingHours": "Mar–Dim • 10h–19h",
-      "tags": ["cocooning", "pose_discussion", "teletravail", "douceurs"],
+      "tags": [
+        "cocooning",
+        "pose_discussion",
+        "teletravail",
+        "douceurs"
+      ],
       "specialty": "Ambiance singulière et calme pour lire, discuter et grignoter.",
       "menuInfo": "Boissons chaudes & douceurs maison ~4–9 €."
     }
@@ -496,6 +555,181 @@
       "location": "Tours, Amboise, Blois, Chambord & Chinon",
       "description": "Programmation culturelle et patrimoniale mise à jour via OpenAgenda / offices de tourisme.",
       "url": "https://openagenda.com/"
+    },
+    {
+      "title": "Venez rencontrer l'APAJH !",
+      "dateLabel": "2026-12-10",
+      "location": "Beaulieu-lès-Loches - Agence LOCHES",
+      "description": "Ne manquez pas l'opportunité de rencontrer l'APAJH et de découvrir le rôle essentiel des Accompagnants Éducatifs et Sociaux (AES) H/F au sein de leur structure.",
+      "url": "https://openagenda.com/francetravail/events/venez-rencontrer-lapajh-7035238"
+    },
+    {
+      "title": "Formez-vous et devenez chaudronnier ou métallier h/f",
+      "dateLabel": "2026-12-10",
+      "location": "Naveil - Agence VENDOME",
+      "description": "La Région Centre Val de Loire vous propose 2 formations financées et rémunérées afin d'obtenir un Titre Professionnel de métallier ou en chaudronnerie du 21 Décembre au 16 ou 21 Juillet 2027 (en fonct",
+      "url": "https://openagenda.com/francetravail/events/formez-vous-et-devenez-chaudronnier-ou-metallier-hf-8722210"
+    },
+    {
+      "title": "Les Jeudis de l'Insertion : Rencontrez votre futur employeur ID'EES INTERIM et bénéficiez d'un accompagnement sur mesure !",
+      "dateLabel": "2026-12-10",
+      "location": "Agence BLOIS GARE",
+      "description": "Venez rencontrer, ID'EES INTERIM, structure d'insertion d'intérim .",
+      "url": "https://openagenda.com/francetravail/events/les-jeudis-de-linsertion-rencontrez-votre-futur-employeur-idees-interim-et-beneficiez-dun-accompagnement-sur-mesure-295386"
+    },
+    {
+      "title": "Apéro des randonneurs — Blois",
+      "dateLabel": "2026-12-11",
+      "location": "Centre-ville de Blois",
+      "description": "Apéro entre randonneurs à Blois pour préparer une vraie sortie : itinéraires, niveau, covoiturage. Petit groupe (8 max). Inscription gratuite sur RandoDate.",
+      "url": "https://openagenda.com/randodate/events/apero-des-randonneurs-blois-5774914"
+    },
+    {
+      "title": "Apéro des randonneurs — Loches",
+      "dateLabel": "2026-12-11",
+      "location": "Centre-ville de Loches",
+      "description": "Apéro entre randonneurs à Loches pour préparer une vraie sortie : itinéraires, niveau, covoiturage. Petit groupe (8 max). Inscription gratuite sur RandoDate.",
+      "url": "https://openagenda.com/randodate/events/apero-des-randonneurs-loches-8863067"
+    },
+    {
+      "title": "Apéro des randonneurs — Vendôme",
+      "dateLabel": "2026-12-11",
+      "location": "Centre-ville de Vendôme",
+      "description": "Apéro entre randonneurs à Vendôme pour préparer une vraie sortie : itinéraires, niveau, covoiturage. Petit groupe (8 max). Inscription gratuite sur RandoDate.",
+      "url": "https://openagenda.com/randodate/events/apero-des-randonneurs-vendome-7718346"
+    },
+    {
+      "title": "Apéro des randonneurs — Chinon",
+      "dateLabel": "2026-12-11",
+      "location": "Centre-ville de Chinon",
+      "description": "Apéro entre randonneurs à Chinon pour préparer une vraie sortie : itinéraires, niveau, covoiturage. Petit groupe (8 max). Inscription gratuite sur RandoDate.",
+      "url": "https://openagenda.com/randodate/events/apero-des-randonneurs-chinon-2861910"
+    },
+    {
+      "title": "Apéro des randonneurs — Tours",
+      "dateLabel": "2026-12-11",
+      "location": "Centre-ville de Tours",
+      "description": "Apéro entre randonneurs à Tours pour préparer une vraie sortie : itinéraires, niveau, covoiturage. Petit groupe (8 max). Inscription gratuite sur RandoDate.",
+      "url": "https://openagenda.com/randodate/events/apero-des-randonneurs-tours-651933"
+    },
+    {
+      "title": "Apéro des randonneurs — Romorantin-Lanthenay",
+      "dateLabel": "2026-12-11",
+      "location": "Centre-ville de Romorantin-Lanthenay",
+      "description": "Apéro entre randonneurs à Romorantin-Lanthenay pour préparer une vraie sortie : itinéraires, niveau, covoiturage. Petit groupe (8 max). Inscription gratuite sur RandoDate.",
+      "url": "https://openagenda.com/randodate/events/apero-des-randonneurs-romorantin-lanthenay-3261389"
+    },
+    {
+      "title": "Rando célibataires — En remontant vers la source de la Tronne",
+      "dateLabel": "2026-12-12",
+      "location": "Départ du parcours « En remontant vers la source de la Tronne »",
+      "description": "Randonnée en petit groupe entre célibataires qui aiment marcher : 9,4 km, 30 m de dénivelé positif, niveau moyen. Inscription gratuite sur RandoDate.",
+      "url": "https://openagenda.com/randodate/events/rando-celibataires-en-remontant-vers-la-source-de-la-tronne"
+    },
+    {
+      "title": "Rando célibataires — La Forêt Domaniale de Loches depuis Sennevières",
+      "dateLabel": "2026-12-12",
+      "location": "Départ du parcours « La Forêt Domaniale de Loches depuis Sennevières »",
+      "description": "Randonnée en petit groupe entre célibataires qui aiment marcher : 12,7 km, 53 m de dénivelé positif, niveau moyen. Inscription gratuite sur RandoDate.",
+      "url": "https://openagenda.com/randodate/events/rando-celibataires-la-foret-domaniale-de-loches-depuis-sennevieres"
+    },
+    {
+      "title": "Rando pique-nique — L'Étang de Montperché depuis Neuvy",
+      "dateLabel": "2026-12-12",
+      "location": "Départ du parcours « L'Étang de Montperché depuis Neuvy »",
+      "description": "Randonnée en petit groupe entre célibataires qui aiment marcher : 10,3 km, 46 m de dénivelé positif, niveau facile. Inscription gratuite sur RandoDate.",
+      "url": "https://openagenda.com/randodate/events/rando-pique-nique-letang-de-montperche-depuis-neuvy"
+    },
+    {
+      "title": "Rando pique-nique — Autour d'Avon-les-Roches",
+      "dateLabel": "2026-12-12",
+      "location": "Départ du parcours « Autour d'Avon-les-Roches »",
+      "description": "Randonnée en petit groupe entre célibataires qui aiment marcher : 9,1 km, 88 m de dénivelé positif, niveau facile. Inscription gratuite sur RandoDate.",
+      "url": "https://openagenda.com/randodate/events/rando-pique-nique-autour-davon-les-roches"
+    },
+    {
+      "title": "Né.e de la dernière pluie",
+      "dateLabel": "2026-12-12",
+      "location": "Centre de vie François Mitterand",
+      "description": "Tour de conte petite enfance",
+      "url": "https://openagenda.com/rncap/events/tour-de-conte"
+    },
+    {
+      "title": "Rencontre d'échecs à Beer or not to beer",
+      "dateLabel": "2026-12-12",
+      "location": "Beer or not to beer",
+      "description": "Soirée d'échecs gratuite et conviviale dans un bar : on vient jouer, rencontrer d'autres passionnés et partager un verre, quel que soit son niveau.",
+      "url": "https://openagenda.com/knight-clubbers/events/rencontre-dechecs-a-beer-or-not-to-beer-3780096"
+    },
+    {
+      "title": "LES SAMEDIS DE L'HERBORISTE : Le NOISETIER, l'ami des fées et des convalescents",
+      "dateLabel": "2026-12-12",
+      "location": "Centre H2E",
+      "description": "ATELIER PRATIQUE : Connaissance des vertus médicinales des plantes sauvages et comment les transformer simplement.",
+      "url": "https://openagenda.com/econature/events/les-samedis-de-lherboriste-le-noisetier-lami-des-fees-et-des-convalescents"
+    },
+    {
+      "title": "Rando de groupe — Les lavoirs et les moulins de Suèvres",
+      "dateLabel": "2026-12-13",
+      "location": "Départ du parcours « Les lavoirs et les moulins de Suèvres »",
+      "description": "Randonnée en petit groupe entre célibataires qui aiment marcher : 9,1 km, 10 m de dénivelé positif, niveau facile. Inscription gratuite sur RandoDate.",
+      "url": "https://openagenda.com/randodate/events/rando-de-groupe-les-lavoirs-et-les-moulins-de-suevres"
+    },
+    {
+      "title": "Rando célibataires — Petite boucle dans le vignoble Richelais",
+      "dateLabel": "2026-12-13",
+      "location": "Départ du parcours « Petite boucle dans le vignoble Richelais »",
+      "description": "Randonnée en petit groupe entre célibataires qui aiment marcher : 7,8 km, 17 m de dénivelé positif, niveau facile. Inscription gratuite sur RandoDate.",
+      "url": "https://openagenda.com/randodate/events/rando-celibataires-petite-boucle-dans-le-vignoble-richelais"
+    },
+    {
+      "title": "Rando de groupe — Entre Claise et coteaux",
+      "dateLabel": "2026-12-13",
+      "location": "Départ du parcours « Entre Claise et coteaux »",
+      "description": "Randonnée en petit groupe entre célibataires qui aiment marcher : 9,1 km, 84 m de dénivelé positif, niveau facile. Inscription gratuite sur RandoDate.",
+      "url": "https://openagenda.com/randodate/events/rando-de-groupe-entre-claise-et-coteaux"
+    },
+    {
+      "title": "Rando célibataires — La Sologne comme on l'aime : une boucle entre deux villages Solognots",
+      "dateLabel": "2026-12-13",
+      "location": "Départ du parcours « La Sologne comme on l'aime : une boucle entre deux villages Solognots »",
+      "description": "Randonnée en petit groupe entre célibataires qui aiment marcher : 18,5 km, 20 m de dénivelé positif, niveau moyen. Inscription gratuite sur RandoDate.",
+      "url": "https://openagenda.com/randodate/events/rando-celibataires-la-sologne-comme-on-laime-une-boucle-entre-deux-villages-solognots"
+    },
+    {
+      "title": "Rando-resto — Loches",
+      "dateLabel": "2026-12-13",
+      "location": "Départ du parcours « Sentier patrimoine de Saint-Georges-sur-Cher et Chissay-en-Touraine »",
+      "description": "Rando facile en petit groupe, puis déjeuner ensemble au restaurant. 8 places : 4 femmes et 4 hommes. Inscription gratuite, chacun paie son repas.",
+      "url": "https://openagenda.com/randodate/events/rando-resto-loches"
+    },
+    {
+      "title": "Rando-resto — Tours",
+      "dateLabel": "2026-12-13",
+      "location": "Départ du parcours « Autour de Chancay »",
+      "description": "Rando facile en petit groupe, puis déjeuner ensemble au restaurant. 8 places : 4 femmes et 4 hommes. Inscription gratuite, chacun paie son repas.",
+      "url": "https://openagenda.com/randodate/events/rando-resto-tours"
+    },
+    {
+      "title": "Rando-resto — Vendôme",
+      "dateLabel": "2026-12-13",
+      "location": "Départ du parcours « De la forêt de Citeaux à la Forêt de Marchenoir »",
+      "description": "Rando facile en petit groupe, puis déjeuner ensemble au restaurant. 8 places : 4 femmes et 4 hommes. Inscription gratuite, chacun paie son repas.",
+      "url": "https://openagenda.com/randodate/events/rando-resto-vendome"
+    },
+    {
+      "title": "Rando-resto — Romorantin-Lanthenay",
+      "dateLabel": "2026-12-13",
+      "location": "Départ du parcours « De la vigne à la forêt de Boulogne depuis Mont-Près-Chambord »",
+      "description": "Rando facile en petit groupe, puis déjeuner ensemble au restaurant. 8 places : 4 femmes et 4 hommes. Inscription gratuite, chacun paie son repas.",
+      "url": "https://openagenda.com/randodate/events/rando-resto-romorantin-lanthenay"
+    },
+    {
+      "title": "Rando-resto — Vierzon",
+      "dateLabel": "2026-12-13",
+      "location": "Départ du parcours « Les étangs de la Buzerie par la Grange au Rouge »",
+      "description": "Rando facile en petit groupe, puis déjeuner ensemble au restaurant. 8 places : 4 femmes et 4 hommes. Inscription gratuite, chacun paie son repas.",
+      "url": "https://openagenda.com/randodate/events/rando-resto-vierzon"
     }
   ]
 }
