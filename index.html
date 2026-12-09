@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0f172a" />
-  <title>Carnet Tours & Châteaux V4.3</title>
+  <title>Carnet Tours & Châteaux V4.4</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
@@ -21,6 +21,8 @@
       --accent-light: #fef3c7;
       --green: #15803d;
       --green-bg: #dcfce7;
+      --visited-bg: #f0fdf4;
+      --visited-border: #86efac;
       --border: #e2e8f0;
       --radius: 14px;
     }
@@ -57,6 +59,24 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.2);
     }
     .container { max-width: 780px; margin: 0 auto; padding: 12px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .kpi-card.visited { border-color: var(--visited-border); background: var(--visited-bg); }
+    .kpi-num { font-size: 18px; font-weight: 800; color: var(--primary); }
+    .kpi-card.visited .kpi-num { color: var(--green); }
+    .kpi-label { font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
     .tabs {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: #fff; border-top: 1px solid var(--border);
@@ -81,13 +101,17 @@
       white-space: nowrap; cursor: pointer;
     }
     .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .search-row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .search-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
     input[type="text"], input[type="date"], select, textarea {
       width: 100%; padding: 10px 12px; border: 1px solid var(--border);
       border-radius: 10px; font-size: 14px; background: #fff; color: var(--text);
     }
+    .map-toolbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 8px; flex-wrap: wrap;
+    }
     .map-box {
-      height: 230px;
+      height: 250px;
       width: 100%;
       border-radius: var(--radius);
       border: 1px solid var(--border);
@@ -100,10 +124,15 @@
       border-radius: var(--radius); margin-bottom: 14px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.05);
       overflow: hidden;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .card.is-visited {
+      background: var(--visited-bg);
+      border-color: var(--visited-border);
     }
     .card-cover {
       width: 100%;
-      height: 170px;
+      height: 175px;
       object-fit: cover;
       display: block;
       background: #e2e8f0;
@@ -117,13 +146,14 @@
       font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px;
       background: var(--primary-light); color: var(--primary);
     }
+    .badge.visited-badge { background: var(--green); color: #fff; }
     .badge.brunch-yes { background: var(--green-bg); color: var(--green); }
     .badge.brunch-ponctuel { background: var(--accent-light); color: var(--accent); }
     .badge.brunch-no { background: #f1f5f9; color: var(--muted); }
-    .badge.cuisine { background: #ede9fe; color: #5b21b6; }
+    .badge.cuisine { background: #ede9fe; color: #5b21b6); }
     .meta { font-size: 13px; color: var(--muted); line-height: 1.45; }
     .info-box {
-      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+      background: rgba(248,250,252,0.9); border: 1px solid #e2e8f0; border-radius: 10px;
       padding: 9px 11px; margin-top: 8px; font-size: 12.5px; color: #1e293b; line-height: 1.45;
     }
     .info-box div { margin-bottom: 3px; }
@@ -142,6 +172,7 @@
       display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
     }
     .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--green); color: #fff; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
     .btn-accent { background: #4f46e5; color: #fff; }
     .section { display: none; }
@@ -157,15 +188,9 @@
       background: #fff; width: 100%; max-width: 780px; border-radius: 18px 18px 0 0;
       padding: 18px; max-height: 92vh; overflow-y: auto;
     }
-    .photo-preview-grid {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;
-    }
-    .photo-preview-item {
-      position: relative; width: 76px; height: 76px;
-    }
-    .photo-preview-item img {
-      width: 100%; height: 100%; object-fit: cover; border-radius: 10px; border: 1px solid var(--border);
-    }
+    .photo-preview-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .photo-preview-item { position: relative; width: 76px; height: 76px; }
+    .photo-preview-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
     .photo-del-btn {
       position: absolute; top: -5px; right: -5px; background: #ef4444; color: #fff;
       border: none; border-radius: 999px; width: 20px; height: 20px; font-size: 11px;
@@ -195,6 +220,26 @@
 </header>
 
 <div class="container">
+  <!-- TABLEAU DE BORD CHATEAUX & ADRESSES -->
+  <div class="kpi-grid" id="dashboardStats">
+    <div class="kpi-card visited">
+      <div class="kpi-num" id="statChateauxDone">0</div>
+      <div class="kpi-label">Châteaux visités</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num" id="statChateauxTodo">0</div>
+      <div class="kpi-label">Reste châteaux</div>
+    </div>
+    <div class="kpi-card visited">
+      <div class="kpi-num" id="statToursDone">0</div>
+      <div class="kpi-label">Adresses faites</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num" id="statToursTodo">0</div>
+      <div class="kpi-label">Reste adresses</div>
+    </div>
+  </div>
+
   <!-- ONGLET 1 : CHATEAUX -->
   <section id="sec-chateaux" class="section active">
     <div class="search-row">
@@ -204,20 +249,27 @@
       <button class="chip active" onclick="setChateauFilter('all', this)">Tous</button>
       <button class="chip" onclick="setChateauFilter('brunch', this)">🥐 Avec Brunch</button>
       <button class="chip" onclick="setChateauFilter('todo', this)">À visiter</button>
-      <button class="chip" onclick="setChateauFilter('done', this)">Visités</button>
+      <button class="chip" onclick="setChateauFilter('done', this)">✅ Visités</button>
       <button class="chip" onclick="setChateauFilter('near', this)">&lt; 30 min de Tours</button>
+    </div>
+    <div class="map-toolbar">
+      <span class="meta" id="chateauCountLabel">Carte des châteaux</span>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-outline" onclick="locateUser('chateaux')">🎯 Ma position GPS</button>
+        <button class="btn btn-outline" onclick="toggleMapBoundsFilter('chateaux', this)">🗺️ Filtrer zone carte</button>
+      </div>
     </div>
     <div id="mapChateaux" class="map-box"></div>
     <div id="listChateaux"></div>
   </section>
 
-  <!-- ONGLET 2 : TOURS (RESTOS, BARS, CAFES, DOUCEURS) -->
+  <!-- ONGLET 2 : TOURS & ZONE CARTE (RESTOS, BARS, CAFES, DOUCEURS) -->
   <section id="sec-tours" class="section">
     <div class="search-row">
-      <input type="text" id="searchTours" placeholder="Nom, quartier, cuisine (italienne, fr, bar...)" oninput="renderTours()" />
+      <input type="text" id="searchTours" placeholder="Nom, ville/quartier, cuisine (italienne, fr, bar...)" oninput="renderTours()" />
     </div>
     <div class="filters">
-      <button class="chip active" onclick="setToursFilter('all', this)">Tout Tours</button>
+      <button class="chip active" onclick="setToursFilter('all', this)">Tout</button>
       <button class="chip" onclick="setToursFilter('bar', this)">🍸 Bars</button>
       <button class="chip" onclick="setToursFilter('pose_discussion', this)">☕ Café posé / Date</button>
       <button class="chip" onclick="setToursFilter('cocooning', this)">🧸 Cocooning</button>
@@ -226,6 +278,14 @@
       <button class="chip" onclick="setToursFilter('douceurs', this)">🍰 Douceurs & Thé</button>
       <button class="chip" onclick="setToursFilter('brunch', this)">🥞 Brunch</button>
       <button class="chip" onclick="setToursFilter('resto', this)">🍽️ Resto</button>
+      <button class="chip" onclick="setToursFilter('done', this)">✅ Déjà fait</button>
+    </div>
+    <div class="map-toolbar">
+      <span class="meta" id="toursCountLabel">Dézoomez ou déplacez la carte</span>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-outline" onclick="locateUser('tours')">🎯 Ma position GPS</button>
+        <button class="btn btn-outline" id="btnMapBoundsTours" onclick="toggleMapBoundsFilter('tours', this)">🗺️ Zone visible : OFF</button>
+      </div>
     </div>
     <div id="mapTours" class="map-box"></div>
     <div id="listTours"></div>
@@ -243,7 +303,7 @@
       <select id="iaMode">
         <option value="chateau_plan">🏰 Choisir un château (tarifs + horaires + temps + brunch)</option>
         <option value="cafe_pose">☕ Café / Salon de thé posé, cocooning ou télétravail</option>
-        <option value="bar_soiree">🍸 Bar / Apéro / Soirée à Tours</option>
+        <option value="bar_soiree">🍸 Bar / Apéro / Soirée</option>
         <option value="resto_envie">🍽️ Restaurant selon cuisine, prix (€/€€/€€€) ou horaires</option>
       </select>
 
@@ -263,7 +323,7 @@
 
     <div class="ia-box">
       <h4 style="margin:0 0 6px;">🔑 Clé API Gemini (optionnel)</h4>
-      <p class="meta">Uniquement si vous voulez la réponse générative affichée directement dans cet encart sans ouvrir l'app/site Gemini.</p>
+      <p class="meta">Uniquement si vous voulez la réponse générative affichée directement dans cet encart sans ouvrir Gemini.</p>
       <input type="text" id="geminiKey" placeholder="AIzaSy... (optionnel)" onchange="saveApiKey()" />
     </div>
   </section>
@@ -271,7 +331,7 @@
   <!-- ONGLET 4 : EVENTS & MAJ -->
   <section id="sec-events" class="section">
     <div class="ia-box">
-      <h3 style="margin:0 0 6px;">📅 Événements Châteaux & Tours</h3>
+      <h3 style="margin:0 0 6px;">📅 Événements Châteaux & Val de Loire</h3>
       <p class="meta">Programmations culturelles et événements locaux mis à jour automatiquement.</p>
       <button class="btn btn-outline" onclick="forceReload()">🔄 Actualiser le catalogue maintenant</button>
     </div>
@@ -282,7 +342,7 @@
 <!-- NAVIGATION BAS MOBILE -->
 <nav class="tabs">
   <button class="tab-btn active" onclick="switchTab('chateaux', this)"><span class="ico">🏰</span>Châteaux</button>
-  <button class="tab-btn" onclick="switchTab('tours', this)"><span class="ico">☕</span>Tours</button>
+  <button class="tab-btn" onclick="switchTab('tours', this)"><span class="ico">☕</span>Restos/Bars</button>
   <button class="tab-btn" onclick="switchTab('ia', this)"><span class="ico">✨</span>Assistant</button>
   <button class="tab-btn" onclick="switchTab('events', this)"><span class="ico">📅</span>Évents</button>
 </nav>
@@ -298,7 +358,7 @@
     <select id="editStatus">
       <option value="todo">À faire / À découvrir</option>
       <option value="planned">Planifié</option>
-      <option value="done">Fait / Visité</option>
+      <option value="done">✅ Visité / Fait</option>
     </select>
 
     <label class="lbl">Note (sur 5)</label>
@@ -334,17 +394,17 @@
     <h3 style="margin-top:0;">➕ Ajouter un lieu</h3>
     <label class="lbl">Catégorie</label>
     <select id="addKind">
-      <option value="tours">Adresse à Tours (Resto, Bar, Café, Salon de thé, Douceurs)</option>
+      <option value="tours">Restaurant / Bar / Café / Salon de thé / Douceurs</option>
       <option value="chateau">Château / Domaine</option>
     </select>
     <label class="lbl">Nom du lieu</label>
-    <input type="text" id="addName" placeholder="Ex: Château de Villandry / Café Léon" />
-    <label class="lbl">Quartier / Ville</label>
-    <input type="text" id="addArea" placeholder="Ex: Plumereau, Halles, Velpeau, Prébendes..." />
+    <input type="text" id="addName" placeholder="Ex: Château de Chambord / Bistrot du Mail" />
+    <label class="lbl">Ville ou Quartier</label>
+    <input type="text" id="addArea" placeholder="Ex: Tours, Amboise, Blois, Plumereau..." />
     <label class="lbl">Type de cuisine / spécialité</label>
     <input type="text" id="addCuisine" placeholder="Ex: Cuisine française, Italienne, Cocktails, Coffee shop..." />
     <label class="lbl">Gamme de prix / Tarif entrée</label>
-    <input type="text" id="addPrice" placeholder="Ex: €€ ou Plein tarif 13€ / Réduit 8€" />
+    <input type="text" id="addPrice" placeholder="Ex: €€ ou Plein tarif 15 €" />
     <label class="lbl">Horaires & Jours d'ouverture</label>
     <input type="text" id="addHours" placeholder="Ex: Mar–Dim 10h–18h (fermé lundi)" />
     <label class="lbl">Ambiance / Tag principal</label>
@@ -380,34 +440,36 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 let catalog = { updatedAt: "", chateaux: [], tours: [], events: [] };
-let userState = JSON.parse(localStorage.getItem("tours_v43_state") || "{}");
-let customPlaces = JSON.parse(localStorage.getItem("tours_v43_custom") || '{"chateaux":[],"tours":[]}');
+let userState = JSON.parse(localStorage.getItem("tours_v44_state") || "{}");
+let customPlaces = JSON.parse(localStorage.getItem("tours_v44_custom") || '{"chateaux":[],"tours":[]}');
 let chateauFilter = "all";
 let toursFilter = "all";
+let filterByMapBounds = { chateaux: false, tours: false };
 let mapChateaux = null, mapTours = null;
 let markersChateaux = [], markersTours = [];
+let userGeoMarkerChateaux = null, userGeoMarkerTours = null;
 let tempEditPhotos = [];
 let tempAddPhotos = [];
 
-const DEFAULT_CHATEAU_IMG = "https://images.unsplash.com/photo-1585543805890-6051f7829f98?auto=format&fit=crop&w=900&q=75";
-const DEFAULT_FOOD_IMG = "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=75";
+const FALLBACK_CHATEAU_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="800" height="400" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="32" font-weight="bold">🏰 Château du Val de Loire</text></svg>`);
+const FALLBACK_FOOD_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#92400e"/><stop offset="100%" stop-color="#451a03"/></linearGradient></defs><rect width="800" height="400" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#fef3c7" font-family="sans-serif" font-size="30" font-weight="bold">🍽️ Café • Resto • Bar</text></svg>`);
 
 async function loadData() {
   try {
     const res = await fetch("lieux.json?t=" + Date.now());
     catalog = await res.json();
     document.getElementById("lastSync").textContent =
-      `Catalogue à jour (${catalog.updatedAt || "Aujourd'hui"}) • ${(catalog.tours||[]).length + customPlaces.tours.length} adresses Tours`;
+      `MAJ ${catalog.updatedAt || "Aujourd'hui"} • ${(catalog.chateaux||[]).length} châteaux • ${(catalog.tours||[]).length + customPlaces.tours.length} adresses`;
   } catch (e) {
     document.getElementById("lastSync").textContent = "Mode hors-ligne (données locales)";
   }
-  document.getElementById("geminiKey").value = localStorage.getItem("tours_v43_gemini_key") || "";
+  document.getElementById("geminiKey").value = localStorage.getItem("tours_v44_gemini_key") || "";
   initMaps();
-  renderAll();
+  renderAll(true);
 }
 
 function forceReload() { loadData(); }
-function saveApiKey() { localStorage.setItem("tours_v43_gemini_key", document.getElementById("geminiKey").value.trim()); }
+function saveApiKey() { localStorage.setItem("tours_v44_gemini_key", document.getElementById("geminiKey").value.trim()); }
 
 function compressImage(file, maxWidth = 900, quality = 0.72) {
   return new Promise((resolve) => {
@@ -464,36 +526,84 @@ function openLightbox(src) {
 
 function initMaps() {
   if (!mapChateaux && document.getElementById("mapChateaux")) {
-    mapChateaux = L.map("mapChateaux").setView([47.34, 0.68], 10);
+    mapChateaux = L.map("mapChateaux").setView([47.36, 0.72], 9);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OSM" }).addTo(mapChateaux);
+    mapChateaux.on("moveend", () => {
+      if (filterByMapBounds.chateaux) renderChateaux(false);
+    });
   }
   if (!mapTours && document.getElementById("mapTours")) {
     mapTours = L.map("mapTours").setView([47.3941, 0.6848], 13);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OSM" }).addTo(mapTours);
+    mapTours.on("moveend", () => {
+      if (filterByMapBounds.tours) renderTours(false);
+    });
   }
 }
 
-function updateMapMarkers(mapObj, markerList, items, isChateau) {
+function toggleMapBoundsFilter(kind, btn) {
+  filterByMapBounds[kind] = !filterByMapBounds[kind];
+  if (kind === "tours") {
+    btn.textContent = filterByMapBounds.tours ? "🗺️ Zone visible : ON" : "🗺️ Zone visible : OFF";
+    btn.classList.toggle("btn-primary", filterByMapBounds.tours);
+    renderTours(false);
+  } else {
+    btn.textContent = filterByMapBounds.chateaux ? "🗺️ Zone visible : ON" : "🗺️ Filtrer zone carte";
+    btn.classList.toggle("btn-primary", filterByMapBounds.chateaux);
+    renderChateaux(false);
+  }
+}
+
+function locateUser(kind) {
+  if (!navigator.geolocation) {
+    alert("Géolocalisation non disponible sur cet appareil.");
+    return;
+  }
+  navigator.geolocation.getCurrentPosition((pos) => {
+    const { latitude, longitude } = pos.coords;
+    const targetMap = kind === "chateaux" ? mapChateaux : mapTours;
+    if (targetMap) {
+      targetMap.setView([latitude, longitude], kind === "chateaux" ? 10 : 14);
+      const circle = L.circleMarker([latitude, longitude], {
+        radius: 9, color: "#0284c7", fillColor: "#38bdf8", fillOpacity: 0.9, weight: 3
+      }).addTo(targetMap).bindPopup("📍 Vous êtes ici");
+      if (kind === "chateaux") {
+        if (userGeoMarkerChateaux) targetMap.removeLayer(userGeoMarkerChateaux);
+        userGeoMarkerChateaux = circle;
+        renderChateaux(false);
+      } else {
+        if (userGeoMarkerTours) targetMap.removeLayer(userGeoMarkerTours);
+        userGeoMarkerTours = circle;
+        renderTours(false);
+      }
+    }
+  }, () => {
+    alert("Impossible d'obtenir votre position GPS (vérifiez l'autorisation de localisation).");
+  }, { enableHighAccuracy: true });
+}
+
+function updateMapMarkers(mapObj, markerList, items, isChateau, shouldFit = false) {
   if (!mapObj) return;
   markerList.forEach(m => mapObj.removeLayer(m));
   markerList.length = 0;
   const bounds = [];
   items.forEach(item => {
     if (typeof item.lat === "number" && typeof item.lng === "number") {
+      const visited = item.status === "done";
       const m = L.circleMarker([item.lat, item.lng], {
         radius: 7,
-        color: isChateau ? "#1e3a8a" : "#b45309",
-        fillColor: isChateau ? "#3b82f6" : "#f59e0b",
-        fillOpacity: 0.85,
+        color: visited ? "#15803d" : (isChateau ? "#1e3a8a" : "#b45309"),
+        fillColor: visited ? "#22c55e" : (isChateau ? "#3b82f6" : "#f59e0b"),
+        fillOpacity: 0.9,
         weight: 2
       }).addTo(mapObj);
-      m.bindPopup(`<b>${item.name}</b><br/>${item.city || item.area || ""}`);
+      m.bindPopup(`<b>${visited ? "✅ " : ""}${item.name}</b><br/>${item.city || item.area || ""} ${item.price ? "• " + item.price : ""}`);
       markerList.push(m);
       bounds.push([item.lat, item.lng]);
     }
   });
-  if (bounds.length > 0) {
-    mapObj.fitBounds(bounds, { padding: [20, 20], maxZoom: 14 });
+  if (shouldFit && bounds.length > 0) {
+    mapObj.fitBounds(bounds, { padding: [20, 20], maxZoom: 13 });
   }
 }
 
@@ -504,17 +614,28 @@ function getAllTours() {
   return [...(catalog.tours || []), ...customPlaces.tours].map(t => ({ ...t, ...(userState[t.id] || {}) }));
 }
 
+function updateDashboard() {
+  const ch = getAllChateaux();
+  const tr = getAllTours();
+  const chDone = ch.filter(x => x.status === "done").length;
+  const trDone = tr.filter(x => x.status === "done").length;
+  document.getElementById("statChateauxDone").textContent = chDone;
+  document.getElementById("statChateauxTodo").textContent = Math.max(0, ch.length - chDone);
+  document.getElementById("statToursDone").textContent = trDone;
+  document.getElementById("statToursTodo").textContent = Math.max(0, tr.length - trDone);
+}
+
 function setChateauFilter(f, btn) {
   chateauFilter = f;
   document.querySelectorAll("#sec-chateaux .chip").forEach(c => c.classList.remove("active"));
   btn.classList.add("active");
-  renderChateaux();
+  renderChateaux(true);
 }
 function setToursFilter(f, btn) {
   toursFilter = f;
   document.querySelectorAll("#sec-tours .chip").forEach(c => c.classList.remove("active"));
   btn.classList.add("active");
-  renderTours();
+  renderTours(false);
 }
 
 function brunchBadge(c) {
@@ -523,8 +644,22 @@ function brunchBadge(c) {
   return `<span class="badge brunch-no">Pas de brunch sur place</span>`;
 }
 
-function renderChateaux() {
+function quickToggleVisited(kind, id) {
+  const cur = userState[id] || {};
+  const nextStatus = cur.status === "done" ? "todo" : "done";
+  userState[id] = {
+    ...cur,
+    status: nextStatus,
+    date: nextStatus === "done" && !cur.date ? new Date().toISOString().slice(0, 10) : (cur.date || "")
+  };
+  localStorage.setItem("tours_v44_state", JSON.stringify(userState));
+  renderAll(false);
+}
+
+function renderChateaux(shouldFitMap = false) {
   const q = document.getElementById("searchChateau").value.toLowerCase();
+  const mapBounds = (filterByMapBounds.chateaux && mapChateaux) ? mapChateaux.getBounds() : null;
+
   const list = getAllChateaux().filter(c => {
     const matchQ = c.name.toLowerCase().includes(q) || (c.city || "").toLowerCase().includes(q);
     if (!matchQ) return false;
@@ -532,21 +667,26 @@ function renderChateaux() {
     if (chateauFilter === "todo") return (c.status || "todo") !== "done";
     if (chateauFilter === "done") return c.status === "done";
     if (chateauFilter === "near") return (c.driveMin || 99) <= 30;
+    if (mapBounds && typeof c.lat === "number" && typeof c.lng === "number") {
+      return mapBounds.contains([c.lat, c.lng]);
+    }
     return true;
   });
 
-  updateMapMarkers(mapChateaux, markersChateaux, list, true);
+  document.getElementById("chateauCountLabel").textContent = `${list.length} château(x) affiché(s)`;
+  updateMapMarkers(mapChateaux, markersChateaux, list, true, shouldFitMap);
 
   document.getElementById("listChateaux").innerHTML = list.map(c => {
     const photos = c.photos || [];
-    const coverImg = photos[0] || c.image || DEFAULT_CHATEAU_IMG;
+    const coverImg = photos[0] || c.image || FALLBACK_CHATEAU_SVG;
+    const isVisited = c.status === "done";
     return `
-    <div class="card">
-      <img class="card-cover" src="${coverImg}" alt="${c.name}" loading="lazy" onerror="this.src='${DEFAULT_CHATEAU_IMG}'" />
+    <div class="card ${isVisited ? "is-visited" : ""}">
+      <img class="card-cover" src="${coverImg}" alt="${c.name}" loading="lazy" onerror="this.src='${FALLBACK_CHATEAU_SVG}'" />
       <div class="card-body">
         <div class="card-top">
           <h3 class="card-title">${c.name}</h3>
-          <span class="badge">${c.status === "done" ? "✅ Visité" : c.status === "planned" ? "📅 Prévu" : "À visiter"}</span>
+          <span class="badge ${isVisited ? "visited-badge" : ""}">${isVisited ? "✅ Visité" : c.status === "planned" ? "📅 Prévu" : "À visiter"}</span>
         </div>
         <div class="badges">
           ${brunchBadge(c)}
@@ -556,10 +696,10 @@ function renderChateaux() {
         </div>
         <div class="meta">${c.city || ""} — ${c.highlights || ""}</div>
         <div class="info-box">
-          <div><strong>🎟️ Tarifs entrée :</strong> ${c.ticketPrice || "Voir billetterie officielle (~10–16 €)"}</div>
-          <div><strong>🕒 Horaires & Jours :</strong> ${c.openingHours || "Ouvert toute l'année (horaires selon saison)"}</div>
+          <div><strong>🎟️ Tarifs entrée :</strong> ${c.ticketPrice || "Voir billetterie officielle (~10–18 €)"}</div>
+          <div><strong>🕒 Horaires & Jours :</strong> ${c.openingHours || "Ouvert selon saison"}</div>
         </div>
-        ${c.date ? `<div class="meta" style="color:#1e3a8a;font-weight:600;margin-top:6px;">📅 Date : ${formatDateFr(c.date)}</div>` : ""}
+        ${c.date ? `<div class="meta" style="color:#15803d;font-weight:700;margin-top:6px;">📅 Date visite : ${formatDateFr(c.date)}</div>` : ""}
         ${c.note ? `<div class="meta" style="margin-top:4px;">💬 Avis : ${c.note}</div>` : ""}
         ${photos.length ? `
           <div class="user-photos-strip">
@@ -567,6 +707,7 @@ function renderChateaux() {
           </div>
         ` : ""}
         <div class="actions">
+          <button class="btn ${isVisited ? "btn-outline" : "btn-success"}" onclick="quickToggleVisited('chateau','${c.id}')">${isVisited ? "↩️ Repasser à visiter" : "✅ Marquer visité"}</button>
           <button class="btn btn-primary" onclick="openEdit('chateau','${c.id}')">📸 Photos / Note / Date</button>
           <a class="btn btn-outline" href="https://maps.google.com/?q=${encodeURIComponent(c.name + ' ' + (c.city || ''))}" target="_blank">📍 Maps</a>
         </div>
@@ -575,26 +716,35 @@ function renderChateaux() {
   }).join("") || `<p class="meta">Aucun château ne correspond aux filtres.</p>`;
 }
 
-function renderTours() {
+function renderTours(shouldFitMap = false) {
   const q = document.getElementById("searchTours").value.toLowerCase();
+  const mapBounds = (filterByMapBounds.tours && mapTours) ? mapTours.getBounds() : null;
+
   const list = getAllTours().filter(t => {
     const hay = `${t.name} ${t.area || ""} ${t.cuisine || ""} ${t.specialty || ""} ${(t.tags||[]).join(" ")}`.toLowerCase();
     if (q && !hay.includes(q)) return false;
-    if (toursFilter !== "all") return (t.tags || []).includes(toursFilter);
+    if (toursFilter === "done" && t.status !== "done") return false;
+    else if (toursFilter !== "all" && toursFilter !== "done" && !(t.tags || []).includes(toursFilter)) return false;
+
+    if (mapBounds && typeof t.lat === "number" && typeof t.lng === "number") {
+      return mapBounds.contains([t.lat, t.lng]);
+    }
     return true;
   });
 
-  updateMapMarkers(mapTours, markersTours, list, false);
+  document.getElementById("toursCountLabel").textContent = `${list.length} adresse(s) dans la zone`;
+  updateMapMarkers(mapTours, markersTours, list, false, shouldFitMap);
 
   document.getElementById("listTours").innerHTML = list.map(t => {
     const photos = t.photos || [];
-    const coverImg = photos[0] || t.image || DEFAULT_FOOD_IMG;
+    const coverImg = photos[0] || t.image || FALLBACK_FOOD_SVG;
+    const isVisited = t.status === "done";
     return `
-    <div class="card">
-      <img class="card-cover" src="${coverImg}" alt="${t.name}" loading="lazy" onerror="this.src='${DEFAULT_FOOD_IMG}'" />
+    <div class="card ${isVisited ? "is-visited" : ""}">
+      <img class="card-cover" src="${coverImg}" alt="${t.name}" loading="lazy" onerror="this.src='${FALLBACK_FOOD_SVG}'" />
       <div class="card-body">
         <div class="card-top">
-          <h3 class="card-title">${t.name}</h3>
+          <h3 class="card-title">${isVisited ? "✅ " : ""}${t.name}</h3>
           <span class="price-tag">${t.price || "€€"}</span>
         </div>
         <div class="badges">
@@ -605,10 +755,10 @@ function renderTours() {
         </div>
         <div class="meta">${t.specialty || ""}</div>
         <div class="info-box">
-          <div><strong>🕒 Horaires & Jours :</strong> ${t.openingHours || "Consulter fiche Google / horaires habituels"}</div>
+          <div><strong>🕒 Horaires & Jours :</strong> ${t.openingHours || "Horaires habituels (voir fiche Maps)"}</div>
           <div><strong>🍴 Menus & Prix :</strong> ${t.menuInfo || "Tarifs selon carte sur place"}</div>
         </div>
-        ${t.date ? `<div class="meta" style="color:#1e3a8a;font-weight:600;margin-top:6px;">📅 Date visite : ${formatDateFr(t.date)}</div>` : ""}
+        ${t.date ? `<div class="meta" style="color:#15803d;font-weight:700;margin-top:6px;">📅 Date visite : ${formatDateFr(t.date)}</div>` : ""}
         ${t.note ? `<div class="meta" style="margin-top:4px;">💬 Avis : ${t.note}</div>` : ""}
         ${photos.length ? `
           <div class="user-photos-strip">
@@ -616,12 +766,13 @@ function renderTours() {
           </div>
         ` : ""}
         <div class="actions">
+          <button class="btn ${isVisited ? "btn-outline" : "btn-success"}" onclick="quickToggleVisited('tours','${t.id}')">${isVisited ? "↩️ Non fait" : "✅ Fait"}</button>
           <button class="btn btn-primary" onclick="openEdit('tours','${t.id}')">📸 Photos / Note / Date</button>
-          <a class="btn btn-outline" href="https://maps.google.com/?q=${encodeURIComponent(t.name + ' ' + (t.area || '') + ' Tours')}" target="_blank">📍 Maps</a>
+          <a class="btn btn-outline" href="https://maps.google.com/?q=${encodeURIComponent(t.name + ' ' + (t.area || ''))}" target="_blank">📍 Maps</a>
         </div>
       </div>
     </div>`;
-  }).join("") || `<p class="meta">Aucune adresse trouvée avec ces critères.</p>`;
+  }).join("") || `<p class="meta">Aucune adresse dans cette zone/filtre. Dézoomez la carte ou désactivez « Zone visible : ON ».</p>`;
 }
 
 function renderEvents() {
@@ -641,9 +792,10 @@ function renderEvents() {
   `).join("") || `<p class="meta">Aucun événement récent remonté.</p>`;
 }
 
-function renderAll() {
-  renderChateaux();
-  renderTours();
+function renderAll(shouldFitMap = false) {
+  updateDashboard();
+  renderChateaux(shouldFitMap);
+  renderTours(false);
   renderEvents();
   setTimeout(() => {
     if (mapChateaux) mapChateaux.invalidateSize();
@@ -710,12 +862,12 @@ function saveEdit() {
     photos: [...tempEditPhotos]
   };
   try {
-    localStorage.setItem("tours_v43_state", JSON.stringify(userState));
+    localStorage.setItem("tours_v44_state", JSON.stringify(userState));
   } catch (e) {
     alert("Stockage local plein : supprimez quelques anciennes photos si besoin.");
   }
   closeModal("editModal");
-  renderAll();
+  renderAll(false);
 }
 
 function openAddModal() {
@@ -736,8 +888,9 @@ function saveNewPlace() {
   if (!name) return;
   const id = "custom_" + Date.now();
   if (kind === "chateau") {
+    const center = mapChateaux ? mapChateaux.getCenter() : { lat: 47.35, lng: 0.68 };
     customPlaces.chateaux.push({
-      id, name, city: area || "Touraine", lat: 47.35, lng: 0.68, driveMin: 25, visitHours: 2,
+      id, name, city: area || "Val de Loire", lat: center.lat, lng: center.lng, driveMin: 25, visitHours: 2,
       brunchStatus: "non",
       ticketPrice: price,
       openingHours: hours || "Horaires selon saison",
@@ -745,35 +898,36 @@ function saveNewPlace() {
       photos: [...tempAddPhotos]
     });
   } else {
+    const center = mapTours ? mapTours.getCenter() : { lat: 47.394, lng: 0.685 };
     customPlaces.tours.push({
-      id, name, area: area || "Tours", lat: 47.394, lng: 0.685, price,
+      id, name, area: area || "Tours / Val de Loire", lat: center.lat, lng: center.lng, price,
       cuisine: cuisine || "Cuisine variée",
       openingHours: hours || "Horaires habituels",
       tags: [tag],
-      specialty: cuisine || "Adresse ajoutée à Tours",
+      specialty: cuisine || "Adresse ajoutée",
       menuInfo: menuInfo || "Tarifs selon carte sur place",
       photos: [...tempAddPhotos]
     });
   }
   try {
-    localStorage.setItem("tours_v43_custom", JSON.stringify(customPlaces));
+    localStorage.setItem("tours_v44_custom", JSON.stringify(customPlaces));
   } catch (e) {
     alert("Stockage local plein.");
   }
   ["addName", "addArea", "addCuisine", "addPrice", "addHours", "addMenu"].forEach(idField => document.getElementById(idField).value = "");
   tempAddPhotos = [];
   closeModal("addModal");
-  renderAll();
+  renderAll(false);
 }
 
 function buildContextPrompt() {
   const mode = document.getElementById("iaMode").value;
   const date = document.getElementById("iaDate").value;
   const envie = document.getElementById("iaPrompt").value.trim();
-  const chateaux = getAllChateaux().map(c => `- ${c.name} (${c.city}, ${c.driveMin}min, ~${c.visitHours}h, tarif:${c.ticketPrice || "?"}, horaires:${c.openingHours || "?"}, brunch:${c.brunchStatus})`).join("\n");
-  const tours = getAllTours().map(t => `- ${t.name} [${t.price || "€€"}] (${t.area}, ${t.cuisine || ""}, horaires:${t.openingHours || "?"}, tags:${(t.tags||[]).join(",")}) — ${t.menuInfo || t.specialty}`).join("\n");
+  const chateaux = getAllChateaux().map(c => `- ${c.name} (${c.city}, ${c.driveMin}min, ~${c.visitHours}h, tarif:${c.ticketPrice || "?"}, horaires:${c.openingHours || "?"}, brunch:${c.brunchStatus}, statut:${c.status || "todo"})`).join("\n");
+  const tours = getAllTours().slice(0, 60).map(t => `- ${t.name} [${t.price || "€€"}] (${t.area}, ${t.cuisine || ""}, horaires:${t.openingHours || "?"}, tags:${(t.tags||[]).join(",")}) — ${t.menuInfo || t.specialty}`).join("\n");
 
-  return `Aide-moi à choisir une sortie autour de Tours (France).
+  return `Aide-moi à choisir une sortie autour de Tours / Val de Loire.
 Mode : ${mode}
 Date : ${date || "non précisée"}
 Envie / filtre : ${envie || "aucun"}
@@ -781,7 +935,7 @@ Envie / filtre : ${envie || "aucun"}
 Châteaux :
 ${chateaux}
 
-Adresses Tours :
+Adresses :
 ${tours}
 
 Donne 3 propositions concrètes avec horaires, tarifs, ambiance et organisation.`;
@@ -799,7 +953,7 @@ function openGeminiWithPrompt() {
 async function runSmartReco() {
   const out = document.getElementById("iaOutput");
   out.style.display = "block";
-  const key = localStorage.getItem("tours_v43_gemini_key");
+  const key = localStorage.getItem("tours_v44_gemini_key");
   const mode = document.getElementById("iaMode").value;
   const envie = document.getElementById("iaPrompt").value.toLowerCase();
 
@@ -819,7 +973,7 @@ async function runSmartReco() {
 
   let pool = getAllTours();
   if (mode === "chateau_plan") {
-    const ch = getAllChateaux().slice(0, 3);
+    const ch = getAllChateaux().filter(c => c.status !== "done").slice(0, 3);
     out.textContent = "🏰 Châteaux suggérés :\n\n" + ch.map((c, i) => `${i+1}. ${c.name} (${c.city}) — ${c.ticketPrice || ""} • ${c.openingHours || ""}`).join("\n\n");
     return;
   }
@@ -833,7 +987,7 @@ async function runSmartReco() {
   }
 
   const top = pool.slice(0, 3);
-  out.textContent = "✨ Suggestions Tours :\n\n" + top.map((t, i) =>
+  out.textContent = "✨ Suggestions :\n\n" + top.map((t, i) =>
     `${i+1}. ${t.name} (${t.price || "€€"}) — ${t.area}\n   • Horaires : ${t.openingHours || ""}\n   • ${t.menuInfo || t.specialty}`
   ).join("\n\n") || "Aucune adresse correspondante.";
 }
