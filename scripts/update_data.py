@@ -8,6 +8,25 @@ with open("lieux.json", "r", encoding="utf-8") as f:
 
 BBOX = "47.34,0.63,47.44,0.75"
 
+def lookup_cover_image(name, city=""):
+    for q in [f"{name} {city}".strip(), name]:
+        if not q:
+            continue
+        try:
+            url = f"https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=4&gsrsearch={urllib.parse.quote(q)}&prop=imageinfo&iiprop=url|mime&iiurlwidth=900"
+            req = urllib.request.Request(url, headers={"User-Agent": "NouveauxReperesBot/5.9"})
+            with urllib.request.urlopen(req, timeout=12) as r:
+                d = json.loads(r.read().decode("utf-8"))
+                for p in ((d.get("query") or {}).get("pages") or {}).values():
+                    info = (p.get("imageinfo") or [{}])[0]
+                    mime = (info.get("mime") or "").lower()
+                    title = (p.get("title") or "").lower()
+                    if (info.get("thumburl") or info.get("url")) and mime.startswith("image/") and "svg" not in mime and "logo" not in title and "map" not in title:
+                        return info.get("thumburl") or info.get("url")
+        except Exception:
+            pass
+    return ""
+
 try:
     sortie_query = f'''
     [out:json][timeout:25];
@@ -27,7 +46,7 @@ try:
     req = urllib.request.Request(
         "https://overpass-api.de/api/interpreter",
         data=urllib.parse.urlencode({"data": sortie_query}).encode("utf-8"),
-        headers={"User-Agent": "NouveauxReperesBot/5.8"}
+        headers={"User-Agent": "NouveauxReperesBot/5.9"}
     )
     with urllib.request.urlopen(req, timeout=35) as resp:
         osm_ch = json.loads(resp.read().decode("utf-8"))
@@ -67,6 +86,8 @@ try:
             if tags.get("wikimedia_commons"):
                 fname = urllib.parse.quote(tags["wikimedia_commons"].replace("File:", ""))
                 img_url = f"https://commons.wikimedia.org/wiki/Special:FilePath/{fname}?width=900"
+            else:
+                img_url = lookup_cover_image(name, city)
 
             ch_item = {
                 "id": f"osm_s_{el.get('id')}",
@@ -108,7 +129,7 @@ try:
     req = urllib.request.Request(
         "https://overpass-api.de/api/interpreter",
         data=urllib.parse.urlencode({"data": overpass_query}).encode("utf-8"),
-        headers={"User-Agent": "NouveauxReperesBot/5.8"}
+        headers={"User-Agent": "NouveauxReperesBot/5.9"}
     )
     with urllib.request.urlopen(req, timeout=35) as resp:
         osm = json.loads(resp.read().decode("utf-8"))
