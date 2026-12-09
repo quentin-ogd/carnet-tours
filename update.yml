@@ -1,0 +1,31 @@
+name: MAJ quotidienne Chateaux & Adresses OSM
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Update lieux.json from OpenStreetMap & OpenAgenda
+        run: python scripts/update_data.py
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add lieux.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "MAJ quotidienne auto OSM & events" && git push)
