@@ -1,0 +1,137 @@
+{
+  "updatedAt": "2026-12-09",
+  "chateaux": [
+    {
+      "id": "ch_artigny",
+      "name": "Château d'Artigny",
+      "city": "Montbazon",
+      "driveMin": 20,
+      "visitHours": 1.5,
+      "brunchStatus": "oui",
+      "brunchInfo": "Brunch gastronomique le dimanche (réservation conseillée)",
+      "highlights": "Parc de 25 ha, spa, vue vallée de l'Indre — idéal combiné brunch + balade."
+    },
+    {
+      "id": "ch_rochecotte",
+      "name": "Château de Rochecotte",
+      "city": "Saint-Patrice",
+      "driveMin": 35,
+      "visitHours": 1.5,
+      "brunchStatus": "oui",
+      "brunchInfo": "Brunch du dimanche à L'Orangerie",
+      "highlights": "Terrasses italiennes, jardins, très calme pour un dimanche matin."
+    },
+    {
+      "id": "ch_villandry",
+      "name": "Château et Jardins de Villandry",
+      "city": "Villandry",
+      "driveMin": 22,
+      "visitHours": 2.5,
+      "brunchStatus": "non",
+      "brunchInfo": "Salon de thé / restaurant La Doulce Terrasse à côté",
+      "highlights": "Jardins Renaissance incontournables, très proche de Tours."
+    },
+    {
+      "id": "ch_azay",
+      "name": "Château d'Azay-le-Rideau",
+      "city": "Azay-le-Rideau",
+      "driveMin": 28,
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "brunchInfo": "Nombreux cafés & crêperies dans le village à 2 min à pied",
+      "highlights": "Posé sur l'Indre, visite fluide + centre bourg charmant."
+    },
+    {
+      "id": "ch_chenonceau",
+      "name": "Château de Chenonceau",
+      "city": "Chenonceaux",
+      "driveMin": 35,
+      "visitHours": 3.0,
+      "brunchStatus": "non",
+      "brunchInfo": "Restaurant gastronomique L'Orangerie & salon de thé sur le domaine",
+      "highlights": "Galerie sur le Cher, potager des fleurs, prévoir une demi-journée."
+    },
+    {
+      "id": "ch_amboise",
+      "name": "Château Royal d'Amboise & Clos Lucé",
+      "city": "Amboise",
+      "driveMin": 30,
+      "visitHours": 3.5,
+      "brunchStatus": "ponctuel",
+      "brunchInfo": "Brunchs possibles dans les hôtels/salons de thé du centre d'Amboise",
+      "highlights": "Panorama sur la Loire + ruelles piétonnes pleines de salons de thé."
+    },
+    {
+      "id": "ch_langeais",
+      "name": "Château de Langeais",
+      "city": "Langeais",
+      "driveMin": 25,
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "brunchInfo": "Marché du dimanche matin juste au pied du château",
+      "highlights": "Pont-levis, donjon, idéal le dimanche matin avec le marché."
+    },
+    {
+      "id": "ch_islette",
+      "name": "Château de l'Islette",
+      "city": "Azay-le-Rideau",
+      "driveMin": 27,
+      "visitHours": 1.5,
+      "brunchStatus": "ponctuel",
+      "brunchInfo": "Pique-nique chic / barques sur l'Indre aux beaux jours",
+      "highlights": "Plus intimiste que son voisin, cadre romantique au bord de l'eau."
+    }
+  ],
+  "tours": [
+    {
+      "id": "t_laurent_cafe",
+      "name": "Le Café de la Place / Coffee shops des Halles",
+      "area": "Les Halles",
+      "tags": ["pose_discussion", "douceurs", "calme"],
+      "specialty": "Café de spécialité, pâtisseries maison, ambiance feutrée pour discuter"
+    },
+    {
+      "id": "t_maison_hardouin_halles",
+      "name": "Les Halles de Tours (Comptoirs & Pâtisseries)",
+      "area": "Les Halles",
+      "tags": ["douceurs", "resto"],
+      "specialty": "Idéal pour picorer, douceurs tourangelles, macarons de Cormery"
+    },
+    {
+      "id": "t_prebendes_the",
+      "name": "Salon de thé quartier Prébendes",
+      "area": "Prébendes / Béranger",
+      "tags": ["pose_discussion", "douceurs", "calme"],
+      "specialty": "Thés fins, gâteaux maison, fauteuils confortables — parfait pour un date au calme"
+    },
+    {
+      "id": "t_plumereau_brunch",
+      "name": "Adresses Brunch Vieux-Tours",
+      "area": "Vieux-Tours / Plumereau",
+      "tags": ["brunch", "douceurs", "terrasse"],
+      "specialty": "Assiettes salées/sucrées, pancakes, jus frais le week-end"
+    },
+    {
+      "id": "t_colbert_bistrot",
+      "name": "Bistrots Rue Colbert & Cathédrale",
+      "area": "Colbert / Cathédrale",
+      "tags": ["resto", "pose_discussion"],
+      "specialty": "Cuisine bistronomique de saison, ambiance chaleureuse le soir"
+    },
+    {
+      "id": "t_guinguette_loire",
+      "name": "Tours sur Loire (Guinguette)",
+      "area": "Bords de Loire / Pont Wilson",
+      "tags": ["pose_discussion", "terrasse"],
+      "specialty": "Verre ou café en plein air face à la Loire (saison printemps-été)"
+    }
+  ],
+  "events": [
+    {
+      "title": "Ouverture saisonnière & animations des Châteaux de la Loire",
+      "dateLabel": "Mise à jour auto hebdo",
+      "location": "Touraine / Val de Loire",
+      "description": "Cet espace se met à jour automatiquement chaque lundi matin via OpenAgenda et OpenStreetMap."
+    }
+  ]
+}
