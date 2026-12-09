@@ -1,18 +1,18 @@
 {
-  "name": "Carnet Tours & Châteaux",
-  "short_name": "Tours V4.5",
+  "name": "Carnet Sorties & Adresses",
+  "short_name": "Sorties V5.0",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
   "icons": [
     {
-      "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f3f0.png",
+      "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f9ed.png",
       "sizes": "72x72",
       "type": "image/png"
     },
     {
-      "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f3f0.svg",
+      "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f9ed.svg",
       "sizes": "512x512",
       "type": "image/svg+xml"
     }
