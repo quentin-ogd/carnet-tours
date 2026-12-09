@@ -6,23 +6,26 @@ from datetime import datetime, timezone
 with open("lieux.json", "r", encoding="utf-8") as f:
     data = json.load(f)
 
-# 1. Collecte exhaustive des châteaux & manoirs sur la zone Val de Loire / Touraine / Loir-et-Cher via OpenStreetMap
+# 1. Collecte exhaustive des châteaux, musées, parcs, zoos & activités sur OpenStreetMap
 try:
-    castle_query = '''
-    [out:json][timeout:45];
+    sortie_query = '''
+    [out:json][timeout:50];
     (
-      node["historic"~"castle|manor"](47.05,0.15,47.70,1.70);
-      way["historic"~"castle|manor"](47.05,0.15,47.70,1.70);
-      relation["historic"~"castle|manor"](47.05,0.15,47.70,1.70);
+      node["historic"~"castle|manor|monument"](47.05,0.15,47.70,1.70);
+      way["historic"~"castle|manor|monument"](47.05,0.15,47.70,1.70);
+      node["tourism"~"museum|attraction|zoo|theme_park|aquarium|gallery"](47.05,0.15,47.70,1.70);
+      way["tourism"~"museum|attraction|zoo|theme_park|aquarium|gallery"](47.05,0.15,47.70,1.70);
+      node["leisure"~"park|garden|water_park|bowling_alley|escape_game"](47.05,0.15,47.70,1.70);
+      way["leisure"~"park|garden|water_park|bowling_alley|escape_game"](47.05,0.15,47.70,1.70);
     );
-    out center 400;
+    out center 700;
     '''
     req = urllib.request.Request(
         "https://overpass-api.de/api/interpreter",
-        data=urllib.parse.urlencode({"data": castle_query}).encode("utf-8"),
-        headers={"User-Agent": "CarnetToursBot/4.5"}
+        data=urllib.parse.urlencode({"data": sortie_query}).encode("utf-8"),
+        headers={"User-Agent": "CarnetToursBot/5.0"}
     )
-    with urllib.request.urlopen(req, timeout=50) as resp:
+    with urllib.request.urlopen(req, timeout=55) as resp:
         osm_ch = json.loads(resp.read().decode("utf-8"))
         existing_ch_names = {c["name"].lower().strip() for c in data.get("chateaux", [])}
         for el in osm_ch.get("elements", []):
@@ -36,8 +39,16 @@ try:
                 continue
 
             city = tags.get("addr:city") or tags.get("addr:suburb") or "Val de Loire"
-            opening = tags.get("opening_hours") or "Horaires selon saison / visite extérieure"
+            opening = tags.get("opening_hours") or "Horaires selon saison / accès libre"
             website = tags.get("website") or tags.get("contact:website") or ""
+
+            cat = "loisir"
+            if tags.get("historic"):
+                cat = "chateau"
+            elif tags.get("tourism") in ("museum", "gallery"):
+                cat = "musee"
+            elif tags.get("tourism") in ("zoo", "aquarium") or tags.get("leisure") in ("park", "garden"):
+                cat = "nature"
 
             img_url = ""
             if tags.get("wikimedia_commons"):
@@ -45,17 +56,18 @@ try:
                 img_url = f"https://commons.wikimedia.org/wiki/Special:FilePath/{fname}?width=900"
 
             ch_item = {
-                "id": f"osm_ch_{el.get('id')}",
+                "id": f"osm_s_{el.get('id')}",
                 "name": name,
                 "city": city,
                 "lat": round(float(lat), 5),
                 "lng": round(float(lng), 5),
+                "category": cat,
+                "kidFriendly": "oui",
                 "visitHours": 2.0,
                 "brunchStatus": "non",
-                "brunchInfo": "Consulter sur place / environs",
-                "ticketPrice": "Voir billetterie / accès libre selon domaine",
+                "ticketPrice": "Accès gratuit" if tags.get("fee") == "no" else "Voir billetterie / accès libre selon lieu",
                 "openingHours": opening,
-                "highlights": f"Château / domaine recensé sur OpenStreetMap ({city})."
+                "highlights": f"Lieu recensé sur OpenStreetMap ({city})."
             }
             if website:
                 ch_item["website"] = website
@@ -65,9 +77,9 @@ try:
             data.setdefault("chateaux", []).append(ch_item)
             existing_ch_names.add(name.lower())
 except Exception as e:
-    print("Overpass castles info:", e)
+    print("Overpass sorties info:", e)
 
-# 2. Collecte exhaustive des bars, pubs, cafés, salons de thé, douceurs et restaurants sur OpenStreetMap
+# 2. Collecte exhaustive des bars, pubs, cafés, salons de thé, douceurs et restaurants
 try:
     overpass_query = '''
     [out:json][timeout:50];
@@ -75,12 +87,12 @@ try:
       node["amenity"~"bar|pub|cafe|restaurant|ice_cream|fast_food|biergarten"](47.05,0.15,47.70,1.70);
       way["amenity"~"bar|pub|cafe|restaurant|ice_cream|fast_food|biergarten"](47.05,0.15,47.70,1.70);
     );
-    out center 1200;
+    out center 1500;
     '''
     req = urllib.request.Request(
         "https://overpass-api.de/api/interpreter",
         data=urllib.parse.urlencode({"data": overpass_query}).encode("utf-8"),
-        headers={"User-Agent": "CarnetToursBot/4.5"}
+        headers={"User-Agent": "CarnetToursBot/5.0"}
     )
     with urllib.request.urlopen(req, timeout=55) as resp:
         osm = json.loads(resp.read().decode("utf-8"))
@@ -102,8 +114,10 @@ try:
             website = tags.get("website") or tags.get("contact:website") or ""
 
             app_tags = []
+            kid_friendly = "oui"
             if amenity in ("bar", "pub", "biergarten"):
                 app_tags.extend(["bar", "bruyant"])
+                kid_friendly = "non"
             elif amenity == "cafe":
                 app_tags.extend(["pose_discussion", "cocooning"])
             elif amenity == "ice_cream":
@@ -133,6 +147,7 @@ try:
                 "lng": round(float(lng), 5),
                 "price": "€€",
                 "cuisine": cuisine or amenity.capitalize(),
+                "kidFriendly": kid_friendly,
                 "openingHours": opening,
                 "tags": list(dict.fromkeys(app_tags)),
                 "specialty": f"{amenity.capitalize()} ({cuisine or 'carte variée'}) — {city}.",
@@ -147,33 +162,6 @@ try:
             existing_names.add(name.lower())
 except Exception as e:
     print("Overpass tours info:", e)
-
-# 3. Événements publics OpenAgenda (Indre-et-Loire & Loir-et-Cher)
-try:
-    url = (
-        "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/"
-        "evenements-publics-openagenda/records?"
-        "where=location_department%20IN%20(%22Indre-et-Loire%22%2C%22Loir-et-Cher%22)%20AND%20firstdate_begin%3E%3Dnow()"
-        "&order_by=firstdate_begin%20asc&limit=25"
-    )
-    req = urllib.request.Request(url, headers={"User-Agent": "CarnetToursBot/4.5"})
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        res = json.loads(resp.read().decode("utf-8"))
-        existing_titles = {e["title"].lower() for e in data.get("events", [])}
-        for rec in res.get("results", []):
-            title = rec.get("title_fr")
-            if not title or title.lower() in existing_titles:
-                continue
-            data.setdefault("events", []).append({
-                "title": title,
-                "dateLabel": (rec.get("firstdate_begin") or "")[:10] or "À venir",
-                "location": rec.get("location_name") or rec.get("location_city") or "Val de Loire",
-                "description": (rec.get("description_fr") or "")[:200],
-                "url": rec.get("canonicalurl") or ""
-            })
-            existing_titles.add(title.lower())
-except Exception as e:
-    print("OpenAgenda info:", e)
 
 data["updatedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
