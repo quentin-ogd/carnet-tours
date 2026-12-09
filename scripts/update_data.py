@@ -28,7 +28,7 @@ try:
     req = urllib.request.Request(
         "https://overpass-api.de/api/interpreter",
         data=urllib.parse.urlencode({"data": sortie_query}).encode("utf-8"),
-        headers={"User-Agent": "CarnetToursBot/5.4"}
+        headers={"User-Agent": "CarnetToursBot/5.5"}
     )
     with urllib.request.urlopen(req, timeout=75) as resp:
         osm_ch = json.loads(resp.read().decode("utf-8"))
@@ -109,7 +109,7 @@ try:
     req = urllib.request.Request(
         "https://overpass-api.de/api/interpreter",
         data=urllib.parse.urlencode({"data": overpass_query}).encode("utf-8"),
-        headers={"User-Agent": "CarnetToursBot/5.4"}
+        headers={"User-Agent": "CarnetToursBot/5.5"}
     )
     with urllib.request.urlopen(req, timeout=75) as resp:
         osm = json.loads(resp.read().decode("utf-8"))
