@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 21:54 UTC",
+  "updatedAt": "2026-12-16 00:54 UTC",
   "chateaux": [
     {
       "id": "p_place_plumereau",
@@ -16941,6 +16941,143 @@
       "openingHours": "Mo,Fr 13:00-17:00",
       "highlights": "Lieu recensé sur OpenStreetMap (paris_idf).",
       "website": "http://www.galerie-artpark.com"
+    },
+    {
+      "id": "osm_s_254172486",
+      "name": "Château de Longueplaine",
+      "city": "touraine_large",
+      "zone": "touraine_large",
+      "lat": 47.24895,
+      "lng": 0.6575,
+      "category": "chateau",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Voir billetterie / accès libre selon lieu",
+      "openingHours": "Horaires selon lieu / accès libre",
+      "highlights": "Lieu recensé sur OpenStreetMap (touraine_large).",
+      "website": "https://www.longue-plaine.fr/"
+    },
+    {
+      "id": "osm_s_1650389566",
+      "name": "Vue sur le château",
+      "city": "touraine_large",
+      "zone": "touraine_large",
+      "lat": 47.16395,
+      "lng": 0.2373,
+      "category": "loisir",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Voir billetterie / accès libre selon lieu",
+      "openingHours": "Horaires selon lieu / accès libre",
+      "highlights": "Lieu recensé sur OpenStreetMap (touraine_large)."
+    },
+    {
+      "id": "osm_s_1846979249",
+      "name": "Le Gros Chêne",
+      "city": "touraine_large",
+      "zone": "touraine_large",
+      "lat": 47.34055,
+      "lng": 0.78009,
+      "category": "loisir",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Voir billetterie / accès libre selon lieu",
+      "openingHours": "Horaires selon lieu / accès libre",
+      "highlights": "Lieu recensé sur OpenStreetMap (touraine_large)."
+    },
+    {
+      "id": "osm_s_2039711514",
+      "name": "Place Honorine",
+      "city": "touraine_large",
+      "zone": "touraine_large",
+      "lat": 47.41985,
+      "lng": 0.70291,
+      "category": "patrimoine_place",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Voir billetterie / accès libre selon lieu",
+      "openingHours": "Horaires selon lieu / accès libre",
+      "highlights": "Lieu recensé sur OpenStreetMap (touraine_large)."
+    },
+    {
+      "id": "osm_s_2417592445",
+      "name": "Vivarium",
+      "city": "touraine_large",
+      "zone": "touraine_large",
+      "lat": 47.24595,
+      "lng": 1.3483,
+      "category": "loisir",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Voir billetterie / accès libre selon lieu",
+      "openingHours": "Horaires selon lieu / accès libre",
+      "highlights": "Lieu recensé sur OpenStreetMap (touraine_large)."
+    },
+    {
+      "id": "osm_s_2971219264",
+      "name": "Slash Galerie",
+      "city": "touraine_large",
+      "zone": "touraine_large",
+      "lat": 47.34335,
+      "lng": 1.18414,
+      "category": "musee",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Voir billetterie / accès libre selon lieu",
+      "openingHours": "Horaires selon lieu / accès libre",
+      "highlights": "Lieu recensé sur OpenStreetMap (touraine_large).",
+      "website": "https://www.culturonsensemble.com/about-2"
+    },
+    {
+      "id": "osm_s_4603792293",
+      "name": "Manoir du Mesnil",
+      "city": "touraine_large",
+      "zone": "touraine_large",
+      "lat": 47.48715,
+      "lng": 0.26441,
+      "category": "chateau",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Voir billetterie / accès libre selon lieu",
+      "openingHours": "Horaires selon lieu / accès libre",
+      "highlights": "Lieu recensé sur OpenStreetMap (touraine_large)."
+    },
+    {
+      "id": "osm_s_6594906187",
+      "name": "Espace Jean Germain",
+      "city": "touraine_large",
+      "zone": "touraine_large",
+      "lat": 47.36935,
+      "lng": 0.72936,
+      "category": "patrimoine_place",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Voir billetterie / accès libre selon lieu",
+      "openingHours": "Horaires selon lieu / accès libre",
+      "highlights": "Lieu recensé sur OpenStreetMap (touraine_large)."
+    },
+    {
+      "id": "osm_s_7231368529",
+      "name": "Ouandérous",
+      "city": "touraine_large",
+      "zone": "touraine_large",
+      "lat": 47.24375,
+      "lng": 1.34958,
+      "category": "loisir",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Voir billetterie / accès libre selon lieu",
+      "openingHours": "Horaires selon lieu / accès libre",
+      "highlights": "Lieu recensé sur OpenStreetMap (touraine_large)."
     }
   ],
   "tours": [
@@ -54955,6 +55092,315 @@
       "specialty": "Convenience — paris_idf.",
       "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
       "website": "https://www.carrefour.fr/magasin/market-paris-vouille"
+    },
+    {
+      "id": "osm_365352608",
+      "name": "Le Prestige",
+      "area": "touraine_large",
+      "zone": "touraine_large",
+      "lat": 47.36155,
+      "lng": 0.70708,
+      "price": "€",
+      "cuisine": "Bakery",
+      "kidFriendly": "oui",
+      "openingHours": "off",
+      "tags": [
+        "boulangerie_patisserie",
+        "douceurs"
+      ],
+      "specialty": "Bakery — touraine_large.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_549816351",
+      "name": "Crêperie Bilien",
+      "area": "Rue Colbert",
+      "zone": "touraine_large",
+      "lat": 47.39585,
+      "lng": 0.68978,
+      "price": "€€",
+      "cuisine": "crepe",
+      "kidFriendly": "oui",
+      "openingHours": "Tu-Th 12:00-14:00,18:30-22:00; Fr-Sa 12:00-14:00, 19:00-22:30",
+      "tags": [
+        "resto",
+        "terrasse"
+      ],
+      "specialty": "Restaurant (crepe) — Rue Colbert.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_1126031142",
+      "name": "Charcuterie Benoist",
+      "area": "touraine_large",
+      "zone": "touraine_large",
+      "lat": 47.26795,
+      "lng": 0.83671,
+      "price": "€€",
+      "cuisine": "Butcher",
+      "kidFriendly": "oui",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "epicerie"
+      ],
+      "specialty": "Butcher — touraine_large.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_1501406166",
+      "name": "La bouffarde",
+      "area": "Tours",
+      "zone": "touraine_large",
+      "lat": 47.37955,
+      "lng": 0.66811,
+      "price": "€€",
+      "cuisine": "Bar",
+      "kidFriendly": "non",
+      "openingHours": "Mo-Fr 06:00-20:00; Sa 07:00-13:00",
+      "tags": [
+        "bar",
+        "bruyant"
+      ],
+      "specialty": "Bar — Tours.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_1728853359",
+      "name": "Tulty café",
+      "area": "touraine_large",
+      "zone": "touraine_large",
+      "lat": 47.38625,
+      "lng": 0.69436,
+      "price": "€€",
+      "cuisine": "Bar",
+      "kidFriendly": "non",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "bar",
+        "bruyant"
+      ],
+      "specialty": "Bar — touraine_large.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_1859401735",
+      "name": "Carrefour Express",
+      "area": "touraine_large",
+      "zone": "touraine_large",
+      "lat": 47.54825,
+      "lng": 1.54162,
+      "price": "€",
+      "cuisine": "Convenience",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Sa 08:00-20:00; Su 09:00-13:00",
+      "tags": [
+        "epicerie"
+      ],
+      "specialty": "Convenience — touraine_large.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "website": "https://www.carrefour.fr/magasin/express-bracieux"
+    },
+    {
+      "id": "osm_1895480453",
+      "name": "Trattoria Mauvières",
+      "area": "touraine_large",
+      "zone": "touraine_large",
+      "lat": 47.11155,
+      "lng": 0.99994,
+      "price": "€€",
+      "cuisine": "pizza",
+      "kidFriendly": "oui",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "resto",
+        "snack_rapide"
+      ],
+      "specialty": "Restaurant (pizza) — touraine_large.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_2013580018",
+      "name": "Carrefour Express",
+      "area": "Fondettes",
+      "zone": "touraine_large",
+      "lat": 47.40275,
+      "lng": 0.59617,
+      "price": "€",
+      "cuisine": "Convenience",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Sa 08:00-21:00; Su 09:00-13:00",
+      "tags": [
+        "epicerie"
+      ],
+      "specialty": "Convenience — Fondettes.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "website": "https://www.carrefour.fr/magasin/express-fondettes"
+    },
+    {
+      "id": "osm_2025438363",
+      "name": "Cyril Gaudin",
+      "area": "touraine_large",
+      "zone": "touraine_large",
+      "lat": 47.59215,
+      "lng": 1.33016,
+      "price": "€",
+      "cuisine": "Bakery",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Fr 07:15-14:00; Sa 07:30-13:00",
+      "tags": [
+        "boulangerie_patisserie",
+        "douceurs"
+      ],
+      "specialty": "Bakery — touraine_large.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_2199326229",
+      "name": "Mille et une pizzas",
+      "area": "touraine_large",
+      "zone": "touraine_large",
+      "lat": 47.34925,
+      "lng": 0.66342,
+      "price": "€",
+      "cuisine": "Bakery",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Su 11:00-13:30,06:00-22:30",
+      "tags": [
+        "boulangerie_patisserie",
+        "douceurs",
+        "snack_rapide"
+      ],
+      "specialty": "Bakery — touraine_large.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_2199335701",
+      "name": "Pizz' & Pâtes",
+      "area": "touraine_large",
+      "zone": "touraine_large",
+      "lat": 47.34935,
+      "lng": 0.66306,
+      "price": "€€",
+      "cuisine": "pizza, pasta",
+      "kidFriendly": "oui",
+      "openingHours": "Tu-Th,Sa,Su 11:30-14:00; Tu-Su 18:00-23:00",
+      "tags": [
+        "resto",
+        "snack_rapide"
+      ],
+      "specialty": "Restaurant (pizza, pasta) — touraine_large.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "website": "https://www.pizzpates-joue-les-tours.fr/"
+    },
+    {
+      "id": "osm_2414889484",
+      "name": "Proximarché",
+      "area": "touraine_large",
+      "zone": "touraine_large",
+      "lat": 47.49845,
+      "lng": 1.29967,
+      "price": "€",
+      "cuisine": "Convenience",
+      "kidFriendly": "oui",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "epicerie"
+      ],
+      "specialty": "Convenience — touraine_large.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_2420233936",
+      "name": "Le Gavroche",
+      "area": "touraine_large",
+      "zone": "touraine_large",
+      "lat": 47.39465,
+      "lng": 0.67582,
+      "price": "€€",
+      "cuisine": "Cafe",
+      "kidFriendly": "oui",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "pose_discussion",
+        "cocooning"
+      ],
+      "specialty": "Cafe — touraine_large.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_2581423146",
+      "name": "Maja",
+      "area": "Chinon",
+      "zone": "touraine_large",
+      "lat": 47.1672,
+      "lng": 0.24039,
+      "price": "€€",
+      "cuisine": "coffee_shop, brasserie, french, local",
+      "kidFriendly": "oui",
+      "openingHours": "We-Su  11:00-22:30",
+      "tags": [
+        "resto",
+        "douceurs",
+        "terrasse"
+      ],
+      "specialty": "Restaurant (coffee_shop, brasserie, french, local) — Chinon.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "website": "https://www.brasserie-maja.fr/"
+    },
+    {
+      "id": "osm_2971219259",
+      "name": "Le Tablier Rouge",
+      "area": "touraine_large",
+      "zone": "touraine_large",
+      "lat": 47.34315,
+      "lng": 1.18408,
+      "price": "€€",
+      "cuisine": "Restaurant",
+      "kidFriendly": "oui",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "resto",
+        "terrasse"
+      ],
+      "specialty": "Restaurant — touraine_large.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_2974465223",
+      "name": "La Boulange",
+      "area": "Nouzilly",
+      "zone": "touraine_large",
+      "lat": 47.54445,
+      "lng": 0.74436,
+      "price": "€",
+      "cuisine": "sandwich",
+      "kidFriendly": "oui",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "boulangerie_patisserie",
+        "douceurs",
+        "snack_rapide"
+      ],
+      "specialty": "Bakery (sandwich) — Nouzilly.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_3060627726",
+      "name": "Boulanger Patissier Eric Gauvreau",
+      "area": "Quai du Gal de Gaulle",
+      "zone": "touraine_large",
+      "lat": 47.41065,
+      "lng": 0.97505,
+      "price": "€",
+      "cuisine": "Bakery",
+      "kidFriendly": "oui",
+      "openingHours": "Mo, Tu, Th-Sa 06:30-20:00; Su 06:30-15:00",
+      "tags": [
+        "boulangerie_patisserie",
+        "douceurs"
+      ],
+      "specialty": "Bakery — Quai du Gal de Gaulle.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
     }
   ],
   "events": [
