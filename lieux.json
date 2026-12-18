@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 11:22 UTC",
+  "updatedAt": "2026-12-18 11:02 UTC",
   "chateaux": [
     {
       "id": "p_place_plumereau",
@@ -17539,6 +17539,208 @@
       "openingHours": "09:00-21:00",
       "highlights": "Lieu recensé sur OpenStreetMap (tours_centre).",
       "website": "https://www.tours.fr/equipement/parc-de-la-source/"
+    },
+    {
+      "id": "osm_s_4552989597",
+      "name": "Galerie Drip's",
+      "city": "Rouen",
+      "zone": "rouen_normandie",
+      "lat": 49.43995,
+      "lng": 1.09906,
+      "category": "musee",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Accès libre / gratuit",
+      "openingHours": "Tu-Th 14:00-19:00, Fr,Sa 10:00-19:00, Sa 10:00-15:00",
+      "highlights": "Lieu recensé sur OpenStreetMap (Rouen)."
+    },
+    {
+      "id": "osm_s_7161321399",
+      "name": "Le Kalif",
+      "city": "rouen_normandie",
+      "zone": "rouen_normandie",
+      "lat": 49.43895,
+      "lng": 1.13289,
+      "category": "theatre",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Voir billetterie / accès libre selon lieu",
+      "openingHours": "Horaires selon lieu / accès libre",
+      "highlights": "Lieu recensé sur OpenStreetMap (rouen_normandie).",
+      "website": "https://www.lekalif.com/"
+    },
+    {
+      "id": "osm_s_11327520369",
+      "name": "La Petite Galerie",
+      "city": "rouen_normandie",
+      "zone": "rouen_normandie",
+      "lat": 49.44425,
+      "lng": 1.09017,
+      "category": "musee",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Voir billetterie / accès libre selon lieu",
+      "openingHours": "Horaires selon lieu / accès libre",
+      "highlights": "Lieu recensé sur OpenStreetMap (rouen_normandie)."
+    },
+    {
+      "id": "osm_s_25492626",
+      "name": "Square Verdrel",
+      "city": "rouen_normandie",
+      "zone": "rouen_normandie",
+      "lat": 49.44495,
+      "lng": 1.09319,
+      "category": "nature",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Voir billetterie / accès libre selon lieu",
+      "openingHours": "24/7",
+      "highlights": "Lieu recensé sur OpenStreetMap (rouen_normandie).",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Category%3ASquare_Verdrel?width=900"
+    },
+    {
+      "id": "osm_s_25833576",
+      "name": "Jardin des Plantes",
+      "city": "Rouen",
+      "zone": "rouen_normandie",
+      "lat": 49.42165,
+      "lng": 1.07664,
+      "category": "nature",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Voir billetterie / accès libre selon lieu",
+      "openingHours": "Jan,Feb,Nov,Dec 08:00-17:30; Mar,Apr 08:00-18:45; May-Aug 08:00-20:15; Sep,Oct 08:00-18:45",
+      "highlights": "Lieu recensé sur OpenStreetMap (Rouen).",
+      "website": "https://rouen.fr/jardindesplantes"
+    },
+    {
+      "id": "osm_s_62861754",
+      "name": "Église Saint-Ouen de Longpaon",
+      "city": "Darnétal",
+      "zone": "rouen_normandie",
+      "lat": 49.44485,
+      "lng": 1.14678,
+      "category": "patrimoine_place",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Voir billetterie / accès libre selon lieu",
+      "openingHours": "Horaires selon lieu / accès libre",
+      "highlights": "Lieu recensé sur OpenStreetMap (Darnétal)."
+    },
+    {
+      "id": "osm_s_64920532",
+      "name": "Musée Flaubert - Histoire de la Médecine",
+      "city": "rouen_normandie",
+      "zone": "rouen_normandie",
+      "lat": 49.44535,
+      "lng": 1.08169,
+      "category": "musee",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Accès libre / gratuit",
+      "openingHours": "Tu-Fr 14:00-17:30",
+      "highlights": "Lieu recensé sur OpenStreetMap (rouen_normandie).",
+      "website": "https://rouen.fr/medecine"
+    },
+    {
+      "id": "osm_s_65404526",
+      "name": "Espace Culturel François-Mitterrand",
+      "city": "Canteleu",
+      "zone": "rouen_normandie",
+      "lat": 49.45215,
+      "lng": 1.03682,
+      "category": "theatre",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Voir billetterie / accès libre selon lieu",
+      "openingHours": "Horaires selon lieu / accès libre",
+      "highlights": "Lieu recensé sur OpenStreetMap (Canteleu).",
+      "website": "https://mediatheque.ville-canteleu.fr/"
+    },
+    {
+      "id": "osm_s_123191424",
+      "name": "Église évangélique",
+      "city": "rouen_normandie",
+      "zone": "rouen_normandie",
+      "lat": 49.47395,
+      "lng": 1.04337,
+      "category": "patrimoine_place",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Voir billetterie / accès libre selon lieu",
+      "openingHours": "Horaires selon lieu / accès libre",
+      "highlights": "Lieu recensé sur OpenStreetMap (rouen_normandie)."
+    },
+    {
+      "id": "osm_s_225773084",
+      "name": "Square Ernest Conseil",
+      "city": "rouen_normandie",
+      "zone": "rouen_normandie",
+      "lat": 49.44025,
+      "lng": 1.10794,
+      "category": "nature",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Voir billetterie / accès libre selon lieu",
+      "openingHours": "Horaires selon lieu / accès libre",
+      "highlights": "Lieu recensé sur OpenStreetMap (rouen_normandie)."
+    },
+    {
+      "id": "osm_s_365723692",
+      "name": "Historial Jeanne d'Arc",
+      "city": "rouen_normandie",
+      "zone": "rouen_normandie",
+      "lat": 49.44045,
+      "lng": 1.09583,
+      "category": "musee",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Voir billetterie / accès libre selon lieu",
+      "openingHours": "Tu-Su,PH 10:00-19:00",
+      "highlights": "Lieu recensé sur OpenStreetMap (rouen_normandie).",
+      "website": "https://www.historial-jeannedarc.fr/",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Category%3AHistorial%20Jeanne%20d%27Arc?width=900"
+    },
+    {
+      "id": "osm_s_586056406",
+      "name": "Jardin Delivet",
+      "city": "Rouen",
+      "zone": "rouen_normandie",
+      "lat": 49.43605,
+      "lng": 1.08501,
+      "category": "nature",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Voir billetterie / accès libre selon lieu",
+      "openingHours": "Horaires selon lieu / accès libre",
+      "highlights": "Lieu recensé sur OpenStreetMap (Rouen)."
+    },
+    {
+      "id": "osm_s_699613569",
+      "name": "Amérique du Sud et fuchsias",
+      "city": "rouen_normandie",
+      "zone": "rouen_normandie",
+      "lat": 49.42145,
+      "lng": 1.07429,
+      "category": "nature",
+      "kidFriendly": "oui",
+      "visitHours": 2.0,
+      "brunchStatus": "non",
+      "ticketPrice": "Voir billetterie / accès libre selon lieu",
+      "openingHours": "Horaires selon lieu / accès libre",
+      "highlights": "Lieu recensé sur OpenStreetMap (rouen_normandie)."
     },
     {
       "id": "osm_s_4552989597",
@@ -56423,6 +56625,861 @@
       "specialty": "Supermarket — rouen_normandie.",
       "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
       "website": "https://www.biocoop-grand-quevilly.fr"
+    },
+    {
+      "id": "osm_365352608",
+      "name": "Le Prestige",
+      "area": "tours_centre",
+      "zone": "tours_centre",
+      "lat": 47.36155,
+      "lng": 0.70708,
+      "price": "€",
+      "cuisine": "Bakery",
+      "kidFriendly": "oui",
+      "openingHours": "off",
+      "tags": [
+        "boulangerie_patisserie",
+        "douceurs"
+      ],
+      "specialty": "Bakery — tours_centre.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_549816351",
+      "name": "Crêperie Bilien",
+      "area": "Rue Colbert",
+      "zone": "tours_centre",
+      "lat": 47.39585,
+      "lng": 0.68978,
+      "price": "€€",
+      "cuisine": "crepe",
+      "kidFriendly": "oui",
+      "openingHours": "Tu-Th 12:00-14:00,18:30-22:00; Fr-Sa 12:00-14:00, 19:00-22:30",
+      "tags": [
+        "resto",
+        "terrasse"
+      ],
+      "specialty": "Restaurant (crepe) — Rue Colbert.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_1501406166",
+      "name": "La bouffarde",
+      "area": "Tours",
+      "zone": "tours_centre",
+      "lat": 47.37955,
+      "lng": 0.66811,
+      "price": "€€",
+      "cuisine": "Bar",
+      "kidFriendly": "non",
+      "openingHours": "Mo-Fr 06:00-20:00; Sa 07:00-13:00",
+      "tags": [
+        "bar",
+        "bruyant"
+      ],
+      "specialty": "Bar — Tours.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_1728853359",
+      "name": "Tulty café",
+      "area": "tours_centre",
+      "zone": "tours_centre",
+      "lat": 47.38625,
+      "lng": 0.69436,
+      "price": "€€",
+      "cuisine": "Bar",
+      "kidFriendly": "non",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "bar",
+        "bruyant"
+      ],
+      "specialty": "Bar — tours_centre.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_2199326229",
+      "name": "Mille et une pizzas",
+      "area": "tours_centre",
+      "zone": "tours_centre",
+      "lat": 47.34925,
+      "lng": 0.66342,
+      "price": "€",
+      "cuisine": "Bakery",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Su 11:00-13:30,06:00-22:30",
+      "tags": [
+        "boulangerie_patisserie",
+        "douceurs",
+        "snack_rapide"
+      ],
+      "specialty": "Bakery — tours_centre.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_2199335701",
+      "name": "Pizz' & Pâtes",
+      "area": "tours_centre",
+      "zone": "tours_centre",
+      "lat": 47.34935,
+      "lng": 0.66306,
+      "price": "€€",
+      "cuisine": "pizza, pasta",
+      "kidFriendly": "oui",
+      "openingHours": "Tu-Th,Sa,Su 11:30-14:00; Tu-Su 18:00-23:00",
+      "tags": [
+        "resto",
+        "snack_rapide"
+      ],
+      "specialty": "Restaurant (pizza, pasta) — tours_centre.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "website": "https://www.pizzpates-joue-les-tours.fr/"
+    },
+    {
+      "id": "osm_2420233936",
+      "name": "Le Gavroche",
+      "area": "tours_centre",
+      "zone": "tours_centre",
+      "lat": 47.39465,
+      "lng": 0.67582,
+      "price": "€€",
+      "cuisine": "Cafe",
+      "kidFriendly": "oui",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "pose_discussion",
+        "cocooning"
+      ],
+      "specialty": "Cafe — tours_centre.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_3359424194",
+      "name": "Ndoc Africans",
+      "area": "tours_centre",
+      "zone": "tours_centre",
+      "lat": 47.39265,
+      "lng": 0.69361,
+      "price": "€",
+      "cuisine": "Fast food",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Sa 10:30-23:00; Su 17:30-23:00",
+      "tags": [
+        "snack_rapide",
+        "resto"
+      ],
+      "specialty": "Fast food — tours_centre.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "website": "https://ndok-africains.eatbu.com/"
+    },
+    {
+      "id": "osm_3444502706",
+      "name": "La Taverne",
+      "area": "tours_centre",
+      "zone": "tours_centre",
+      "lat": 47.38675,
+      "lng": 0.69065,
+      "price": "€€",
+      "cuisine": "Cafe",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Fr 16:00-21:00",
+      "tags": [
+        "pose_discussion",
+        "cocooning"
+      ],
+      "specialty": "Cafe — tours_centre.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_3452309314",
+      "name": "Le Starling",
+      "area": "tours_centre",
+      "zone": "tours_centre",
+      "lat": 47.39175,
+      "lng": 0.72107,
+      "price": "€€",
+      "cuisine": "Pub",
+      "kidFriendly": "non",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "bar",
+        "bruyant"
+      ],
+      "specialty": "Pub — tours_centre.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_3468398426",
+      "name": "Caliméro Food",
+      "area": "tours_centre",
+      "zone": "tours_centre",
+      "lat": 47.40185,
+      "lng": 0.68436,
+      "price": "€",
+      "cuisine": "kebab",
+      "kidFriendly": "oui",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "snack_rapide",
+        "resto"
+      ],
+      "specialty": "Fast food (kebab) — tours_centre.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_3577422426",
+      "name": "La Dentelle",
+      "area": "Place du Grand Marché",
+      "zone": "tours_centre",
+      "lat": 47.39345,
+      "lng": 0.68045,
+      "price": "€€",
+      "cuisine": "crepe",
+      "kidFriendly": "oui",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "resto"
+      ],
+      "specialty": "Restaurant (crepe) — Place du Grand Marché.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_3577423117",
+      "name": "Le Celtique",
+      "area": "tours_centre",
+      "zone": "tours_centre",
+      "lat": 47.39125,
+      "lng": 0.68084,
+      "price": "€€",
+      "cuisine": "Bar",
+      "kidFriendly": "non",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "bar",
+        "bruyant"
+      ],
+      "specialty": "Bar — tours_centre.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_3577423118",
+      "name": "La Bodega",
+      "area": "tours_centre",
+      "zone": "tours_centre",
+      "lat": 47.39175,
+      "lng": 0.68027,
+      "price": "€€",
+      "cuisine": "french",
+      "kidFriendly": "oui",
+      "openingHours": "Tu-Sa 11:00-14:00; Tu-Th 18:00-22:00; Fr, Sa 18:00-22:45",
+      "tags": [
+        "resto"
+      ],
+      "specialty": "Restaurant (french) — tours_centre.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "website": "https://la-bodega-by-matthis.eatbu.com/"
+    },
+    {
+      "id": "osm_3982198779",
+      "name": "Kabuli",
+      "area": "tours_centre",
+      "zone": "tours_centre",
+      "lat": 47.39045,
+      "lng": 0.69415,
+      "price": "€€",
+      "cuisine": "afghan",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Sa 12:00-14:00,19:00-22:00",
+      "tags": [
+        "resto"
+      ],
+      "specialty": "Restaurant (afghan) — tours_centre.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "website": "https://kabuli.fr/"
+    },
+    {
+      "id": "osm_4942163420",
+      "name": "Hall de Presse",
+      "area": "tours_centre",
+      "zone": "tours_centre",
+      "lat": 47.41335,
+      "lng": 0.67204,
+      "price": "€€",
+      "cuisine": "Bar",
+      "kidFriendly": "non",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "bar",
+        "bruyant"
+      ],
+      "specialty": "Bar — tours_centre.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_5079963639",
+      "name": "Maison Honi",
+      "area": "tours_centre",
+      "zone": "tours_centre",
+      "lat": 47.39425,
+      "lng": 0.6794,
+      "price": "€€",
+      "cuisine": "Restaurant",
+      "kidFriendly": "oui",
+      "openingHours": "Tu-We 11:30-24:00; Th-Sa 11:30-26:00; Su 10:00-20:00",
+      "tags": [
+        "resto"
+      ],
+      "specialty": "Restaurant — tours_centre.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "website": "https://www.maisonhoni.fr/"
+    },
+    {
+      "id": "osm_5681639191",
+      "name": "Nihao restaurant",
+      "area": "tours_centre",
+      "zone": "tours_centre",
+      "lat": 47.38995,
+      "lng": 0.72393,
+      "price": "€€",
+      "cuisine": "Restaurant",
+      "kidFriendly": "oui",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "resto"
+      ],
+      "specialty": "Restaurant — tours_centre.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_5956789369",
+      "name": "Tiram' Express",
+      "area": "tours_centre",
+      "zone": "tours_centre",
+      "lat": 47.41005,
+      "lng": 0.67852,
+      "price": "€",
+      "cuisine": "tiramisu",
+      "kidFriendly": "oui",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "snack_rapide",
+        "resto"
+      ],
+      "specialty": "Fast food (tiramisu) — tours_centre.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "instagram": "https://www.instagram.com/tiramexpress37/"
+    },
+    {
+      "id": "osm_6123942390",
+      "name": "Le Spot",
+      "area": "tours_centre",
+      "zone": "tours_centre",
+      "lat": 47.39625,
+      "lng": 0.69249,
+      "price": "€€",
+      "cuisine": "Bar",
+      "kidFriendly": "non",
+      "openingHours": "Tu-Sa 17:00-01:30",
+      "tags": [
+        "bar",
+        "bruyant"
+      ],
+      "specialty": "Bar — tours_centre.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_6131338285",
+      "name": "Ma Réserve",
+      "area": "tours_centre",
+      "zone": "tours_centre",
+      "lat": 47.39605,
+      "lng": 0.69098,
+      "price": "€€",
+      "cuisine": "Wine",
+      "kidFriendly": "oui",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "marche_traiteur",
+        "epicerie"
+      ],
+      "specialty": "Wine — tours_centre.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_251652824",
+      "name": "Brasserie Lipp",
+      "area": "Boulevard Saint-Germain",
+      "zone": "paris_idf",
+      "lat": 48.85375,
+      "lng": 2.33241,
+      "price": "€€",
+      "cuisine": "Restaurant",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Su 09:00-02:00",
+      "tags": [
+        "resto"
+      ],
+      "specialty": "Restaurant — Boulevard Saint-Germain.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "website": "https://www.brasserielipp.fr/"
+    },
+    {
+      "id": "osm_259547049",
+      "name": "Le Wallace",
+      "area": "paris_idf",
+      "zone": "paris_idf",
+      "lat": 48.84205,
+      "lng": 2.30292,
+      "price": "€€",
+      "cuisine": "Bar",
+      "kidFriendly": "non",
+      "openingHours": "07:00-24:00; Su 07:00-08:00 closed",
+      "tags": [
+        "bar",
+        "bruyant",
+        "terrasse"
+      ],
+      "specialty": "Bar — paris_idf.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_268058252",
+      "name": "Franprix",
+      "area": "paris_idf",
+      "zone": "paris_idf",
+      "lat": 48.84615,
+      "lng": 2.32412,
+      "price": "€",
+      "cuisine": "Convenience",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Sa 07:30-22:00; Su 09:00-20:00",
+      "tags": [
+        "epicerie"
+      ],
+      "specialty": "Convenience — paris_idf.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "website": "https://www.franprix.fr/magasins/4325"
+    },
+    {
+      "id": "osm_274248904",
+      "name": "Lou Pascalou",
+      "area": "Rue des Panoyaux",
+      "zone": "paris_idf",
+      "lat": 48.86625,
+      "lng": 2.38558,
+      "price": "€€",
+      "cuisine": "Bar",
+      "kidFriendly": "non",
+      "openingHours": "Mo-Th 16:00-02:00; Fr 12:00-02:00; Sa-Su 15:00-02:00",
+      "tags": [
+        "bar",
+        "bruyant"
+      ],
+      "specialty": "Bar — Rue des Panoyaux.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "website": "http://www.cafe-loupascalou.com"
+    },
+    {
+      "id": "osm_274250572",
+      "name": "Bocamexa",
+      "area": "paris_idf",
+      "zone": "paris_idf",
+      "lat": 48.85705,
+      "lng": 2.356,
+      "price": "€€",
+      "cuisine": "mexican",
+      "kidFriendly": "oui",
+      "openingHours": "Su-Th 11:30-22:00; Fr-Sa 11:30-23:00",
+      "tags": [
+        "resto"
+      ],
+      "specialty": "Restaurant (mexican) — paris_idf.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "website": "https://www.bocamexa.com/",
+      "instagram": "https://www.instagram.com/bocamexa/"
+    },
+    {
+      "id": "osm_281948011",
+      "name": "Atelier des pains & Co",
+      "area": "Levallois-Perret",
+      "zone": "paris_idf",
+      "lat": 48.89605,
+      "lng": 2.2931,
+      "price": "€",
+      "cuisine": "Bakery",
+      "kidFriendly": "oui",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "boulangerie_patisserie",
+        "douceurs"
+      ],
+      "specialty": "Bakery — Levallois-Perret.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "image": "https://maps.app.goo.gl/ZhBDWoiBgu4oRwwd7"
+    },
+    {
+      "id": "osm_282635927",
+      "name": "Boulangerie De Lourmel",
+      "area": "paris_idf",
+      "zone": "paris_idf",
+      "lat": 48.83815,
+      "lng": 2.28129,
+      "price": "€",
+      "cuisine": "Bakery",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Sa 06:30-21:00",
+      "tags": [
+        "boulangerie_patisserie",
+        "douceurs"
+      ],
+      "specialty": "Bakery — paris_idf.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_283225860",
+      "name": "G20",
+      "area": "paris_idf",
+      "zone": "paris_idf",
+      "lat": 48.85795,
+      "lng": 2.3012,
+      "price": "€",
+      "cuisine": "Supermarket",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Sa 07:30-21:00; Su 09:00-13:00",
+      "tags": [
+        "epicerie"
+      ],
+      "specialty": "Supermarket — paris_idf.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "website": "https://www.supermarchesg20.com/nos-magasins/supermarche-g20-6"
+    },
+    {
+      "id": "osm_293986548",
+      "name": "Atelier 103",
+      "area": "paris_idf",
+      "zone": "paris_idf",
+      "lat": 48.86325,
+      "lng": 2.38609,
+      "price": "€€",
+      "cuisine": "Pub",
+      "kidFriendly": "non",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "bar",
+        "bruyant"
+      ],
+      "specialty": "Pub — paris_idf.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_294162567",
+      "name": "Les Frangins",
+      "area": "paris_idf",
+      "zone": "paris_idf",
+      "lat": 48.87835,
+      "lng": 2.37258,
+      "price": "€€",
+      "cuisine": "Cafe",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Sa 08:00-02:00",
+      "tags": [
+        "pose_discussion",
+        "cocooning",
+        "terrasse"
+      ],
+      "specialty": "Cafe — paris_idf.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "website": "https://bistrot-les-frangins.eatbu.com/"
+    },
+    {
+      "id": "osm_294164285",
+      "name": "Le Mathurin",
+      "area": "paris_idf",
+      "zone": "paris_idf",
+      "lat": 48.87805,
+      "lng": 2.37214,
+      "price": "€€",
+      "cuisine": "Restaurant",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Sa 07:00-02:00, Su 09:00-02:00",
+      "tags": [
+        "resto"
+      ],
+      "specialty": "Restaurant — paris_idf.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_305951215",
+      "name": "Nawab",
+      "area": "Rue Ordener",
+      "zone": "paris_idf",
+      "lat": 48.89405,
+      "lng": 2.3342,
+      "price": "€€",
+      "cuisine": "Restaurant",
+      "kidFriendly": "oui",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "resto"
+      ],
+      "specialty": "Restaurant — Rue Ordener.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_315762677",
+      "name": "Maison Sauvage",
+      "area": "paris_idf",
+      "zone": "paris_idf",
+      "lat": 48.85365,
+      "lng": 2.33806,
+      "price": "€€",
+      "cuisine": "Cafe",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Su 07:00-02:00",
+      "tags": [
+        "pose_discussion",
+        "cocooning",
+        "terrasse"
+      ],
+      "specialty": "Cafe — paris_idf.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_315769035",
+      "name": "Bar du Marché",
+      "area": "paris_idf",
+      "zone": "paris_idf",
+      "lat": 48.85395,
+      "lng": 2.33706,
+      "price": "€€",
+      "cuisine": "Cafe",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Su 08:00-02:00",
+      "tags": [
+        "pose_discussion",
+        "cocooning",
+        "terrasse"
+      ],
+      "specialty": "Cafe — paris_idf.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_319152464",
+      "name": "Taj Mahal",
+      "area": "paris_idf",
+      "zone": "paris_idf",
+      "lat": 48.83745,
+      "lng": 2.35231,
+      "price": "€€",
+      "cuisine": "indian",
+      "kidFriendly": "oui",
+      "openingHours": "11:00-23:00",
+      "tags": [
+        "resto"
+      ],
+      "specialty": "Restaurant (indian) — paris_idf.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "website": "https://taj-mahal-paris-5.fr"
+    },
+    {
+      "id": "osm_322683091",
+      "name": "Thaiger",
+      "area": "paris_idf",
+      "zone": "paris_idf",
+      "lat": 48.85235,
+      "lng": 2.34443,
+      "price": "€€",
+      "cuisine": "thai",
+      "kidFriendly": "oui",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "resto",
+        "terrasse"
+      ],
+      "specialty": "Restaurant (thai) — paris_idf.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_324294628",
+      "name": "Du Pain et des Idées",
+      "area": "paris_idf",
+      "zone": "paris_idf",
+      "lat": 48.87125,
+      "lng": 2.3629,
+      "price": "€",
+      "cuisine": "Bakery",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Fr 07:00-19:30",
+      "tags": [
+        "boulangerie_patisserie",
+        "douceurs"
+      ],
+      "specialty": "Bakery — paris_idf.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "website": "https://dupainetdesidees.com",
+      "instagram": "dupainetdesidees"
+    },
+    {
+      "id": "osm_365137991",
+      "name": "G20",
+      "area": "paris_idf",
+      "zone": "paris_idf",
+      "lat": 48.85155,
+      "lng": 2.40165,
+      "price": "€",
+      "cuisine": "Supermarket",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Sa 08:00-21:00; Su 09:00-21:00",
+      "tags": [
+        "epicerie"
+      ],
+      "specialty": "Supermarket — paris_idf.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_418077550",
+      "name": "Kouchi Yaki",
+      "area": "Paris",
+      "zone": "paris_idf",
+      "lat": 48.86615,
+      "lng": 2.37985,
+      "price": "€€",
+      "cuisine": "japanese",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Sa 11:30-15:00,18:00-23:30; Su 18:00-23:30",
+      "tags": [
+        "resto"
+      ],
+      "specialty": "Restaurant (japanese) — Paris.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_426204014",
+      "name": "Le Fumaillon",
+      "area": "Place d'Italie",
+      "zone": "paris_idf",
+      "lat": 48.83215,
+      "lng": 2.35642,
+      "price": "€€",
+      "cuisine": "Cafe",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Sa 07:00-21:00; Su 10:00-20:00",
+      "tags": [
+        "pose_discussion",
+        "cocooning",
+        "terrasse"
+      ],
+      "specialty": "Cafe — Place d'Italie.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_428064695",
+      "name": "Le Fanfaron",
+      "area": "Rue de la Main d'Or",
+      "zone": "paris_idf",
+      "lat": 48.85165,
+      "lng": 2.37832,
+      "price": "€€",
+      "cuisine": "Bar",
+      "kidFriendly": "non",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "bar",
+        "bruyant"
+      ],
+      "specialty": "Bar — Rue de la Main d'Or.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_428145559",
+      "name": "Winner's Chicken",
+      "area": "Rue Saint-Martin",
+      "zone": "paris_idf",
+      "lat": 48.86285,
+      "lng": 2.3522,
+      "price": "€",
+      "cuisine": "chicken",
+      "kidFriendly": "oui",
+      "openingHours": "12:00-22:30",
+      "tags": [
+        "snack_rapide",
+        "resto"
+      ],
+      "specialty": "Fast food (chicken) — Rue Saint-Martin.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_442547234",
+      "name": "Carrefour Express",
+      "area": "paris_idf",
+      "zone": "paris_idf",
+      "lat": 48.86905,
+      "lng": 2.37151,
+      "price": "€",
+      "cuisine": "Convenience",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Sa 08:00-23:00; Su 09:00-13:00",
+      "tags": [
+        "epicerie"
+      ],
+      "specialty": "Convenience — paris_idf.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "website": "https://www.carrefour.fr/magasin/express-paris-parmentier-125"
+    },
+    {
+      "id": "osm_450721863",
+      "name": "Intermarché",
+      "area": "paris_idf",
+      "zone": "paris_idf",
+      "lat": 48.83635,
+      "lng": 2.28154,
+      "price": "€",
+      "cuisine": "Supermarket",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Sa 08:30-21:30; Su 09:00-21:00",
+      "tags": [
+        "epicerie"
+      ],
+      "specialty": "Supermarket — paris_idf.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "website": "https://www.intermarche.com/magasins/10681/paris-75015/infos-pratiques"
+    },
+    {
+      "id": "osm_463710796",
+      "name": "La Cidrerie Des Batignolles",
+      "area": "paris_idf",
+      "zone": "paris_idf",
+      "lat": 48.88575,
+      "lng": 2.32151,
+      "price": "€€",
+      "cuisine": "Bar",
+      "kidFriendly": "non",
+      "openingHours": "Horaires habituels (voir fiche Maps)",
+      "tags": [
+        "bar",
+        "bruyant"
+      ],
+      "specialty": "Bar — paris_idf.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place."
+    },
+    {
+      "id": "osm_470572045",
+      "name": "Carrefour Market",
+      "area": "paris_idf",
+      "zone": "paris_idf",
+      "lat": 48.83515,
+      "lng": 2.30279,
+      "price": "€",
+      "cuisine": "Convenience",
+      "kidFriendly": "oui",
+      "openingHours": "Mo-Sa 08:30-21:30; Su 09:00-13:00,13:15-21:00",
+      "tags": [
+        "epicerie"
+      ],
+      "specialty": "Convenience — paris_idf.",
+      "menuInfo": "Tarifs, menus & produits selon carte / étal sur place.",
+      "website": "https://www.carrefour.fr/magasin/market-paris-vouille"
     }
   ],
   "events": [
